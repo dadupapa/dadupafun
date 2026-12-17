@@ -341,12 +341,34 @@
         text-decoration-thickness: 2px; text-underline-offset: 3px;
       }
 
-      /* Filters */
+      /* 篩選：黏性摘要列常駐（目前條件＋筆數＋清除／摺疊），完整面板可收合，手機預設收合 */
+      .filter-summary {
+        position: sticky; top: .5rem; z-index: 30; scroll-margin-top: .5rem;
+        margin: 1.1rem 0 0; padding: .6rem .75rem;
+        display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem;
+        border: 1.5px solid var(--border); border-radius: 16px;
+        background: rgba(255,250,240,.94);
+        box-shadow: 0 6px 18px rgba(90,60,20,.16);
+        backdrop-filter: blur(8px);
+      }
+      .filter-title { font-family: var(--hand); font-size: 1.08rem; font-weight: 700; color: var(--green); white-space: nowrap; }
+      .filter-count { font-size: .9rem; font-weight: 900; color: var(--red); white-space: nowrap; }
+      .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+      .active-filters .active-label {
+        border-radius: 999px; background: var(--gold); color: #4a3800;
+        padding: .12rem .55rem; font-size: .78rem; font-weight: 900; line-height: 1.35;
+      }
+      .active-filters .all-label { font-size: .8rem; color: var(--dim); }
+      .filter-summary-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+      .filter-summary button { border-radius: 999px; padding: .35rem .85rem; font-size: .88rem; font-weight: 900; }
+      #clear-filters { border: 1.5px solid var(--border); background: transparent; color: var(--dim); }
+      #filter-toggle { border: 1.5px solid var(--green); background: var(--green); color: #fffaf0; }
       .filters {
-        z-index: 10; margin: 1.1rem -1rem 0;
+        margin: .55rem -1rem 0;
         padding: .55rem 1rem; background: color-mix(in srgb, var(--bg) 92%, transparent);
         backdrop-filter: blur(8px); display: flex; gap: .5rem; flex-wrap: wrap;
       }
+      .filters[hidden] { display: none; }
       .filters button {
         border: 1.5px solid var(--border); border-radius: 999px; padding: .4rem 1.05rem;
         background: rgba(255,250,240,.8); color: var(--dim); font-size: .9rem; font-weight: 700;
@@ -482,20 +504,56 @@
       .weather-head h3 { margin: 0; font-family: var(--hand); font-size: 1.08rem; color: var(--green); }
       .weather-head .weather-sub { font-family: "Noto Sans TC", sans-serif; font-size: .78rem; font-weight: 700; color: var(--dim); }
       .weather-head .weather-src { font-size: .75rem; color: var(--dim); }
-      .weather-days { margin-top: .45rem; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
-      .weather-day {
-        display: flex; flex-direction: column; align-items: center; text-align: center;
-        border-radius: 10px; background: rgba(146,110,58,.08); padding: .4rem .1rem .45rem;
+      /* 視覺層級：本日深色大卡最大最突出，其他六天小格；週末只留淡黃底與小標示 */
+      .weather-layout { margin-top: .55rem; display: flex; flex-direction: column; gap: .45rem; }
+      .weather-today {
+        display: flex; align-items: center; gap: .9rem;
+        border-radius: 14px; background: #26352b; color: #fffaf0;
+        padding: .85rem 1rem; box-shadow: 0 6px 16px rgba(38,53,43,.28);
       }
-      .weather-day.weekend { background: var(--gold-soft); }
-      .weather-day.today { box-shadow: inset 0 0 0 2px var(--red); }
-      .weather-day .wd-name { font-size: .78rem; font-weight: 900; line-height: 1.25; }
-      .weather-day.today .wd-name { color: var(--red); }
-      .weather-day .wd-date { font-size: .7rem; color: var(--dim); line-height: 1.25; }
-      .weather-day .wd-icon { margin: .15rem 0; line-height: 0; }
-      .weather-day .wd-rain { font-size: .78rem; font-weight: 900; color: var(--dim); line-height: 1.25; }
+      .weather-today-icon {
+        flex: 0 0 auto; display: grid; place-items: center;
+        width: 4.6rem; height: 4.6rem; border-radius: 16px;
+        background: rgba(255,250,240,.14); line-height: 0;
+      }
+      .weather-today-main { min-width: 0; }
+      .weather-today-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
+      .weather-today-label { font-family: var(--hand); font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+      .weather-today-date { font-size: .92rem; font-weight: 700; }
+      .weather-weekend-pill {
+        border-radius: 999px; background: var(--gold); color: #4a3800;
+        padding: .08rem .5rem; font-size: .72rem; font-weight: 900;
+      }
+      .weather-today-temp {
+        margin: .05rem 0 0; font-family: var(--hand); font-weight: 700;
+        font-size: 2.45rem; line-height: 1.05; white-space: nowrap;
+      }
+      .weather-today-rain { margin: .15rem 0 0; font-size: 1rem; font-weight: 900; color: #d8e2d2; }
+      .weather-today-rain.high { color: #7dd3fc; }
+      .weather-days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; }
+      .weather-day {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        border-radius: 10px; background: rgba(146,110,58,.08); padding: .4rem .05rem .35rem;
+      }
+      .weather-day.weekend { background: #f7e7b8; }
+      .weather-day .wd-name { font-size: .72rem; font-weight: 900; line-height: 1.25; }
+      .weather-day .wd-date { font-size: .66rem; color: var(--dim); line-height: 1.25; }
+      .weather-day .wd-icon { margin: .1rem 0; line-height: 0; }
+      .weather-day .wd-rain { font-size: .72rem; font-weight: 900; color: var(--dim); line-height: 1.25; }
       .weather-day .wd-rain.high { color: #0369a1; }
-      .weather-day .wd-temp { font-size: .72rem; font-weight: 700; white-space: nowrap; line-height: 1.25; }
+      .weather-day .wd-temp { font-size: .68rem; font-weight: 700; white-space: nowrap; line-height: 1.25; }
+      .weather-day .wd-weekend { height: .85rem; font-size: .62rem; font-weight: 900; line-height: 1.3; color: #92400e; }
+      @media (min-width: 640px) {
+        .weather-layout { flex-direction: row; }
+        .weather-today { flex: 0 0 42%; }
+        .weather-days { flex: 1; }
+      }
+      @media (max-width: 380px) {
+        .weather-today { padding: .75rem .8rem; gap: .7rem; }
+        .weather-today-icon { width: 4rem; height: 4rem; }
+        .weather-today-temp { font-size: 2.15rem; }
+        .weather-day .wd-temp { font-size: .62rem; }
+      }
       .weekend-advice {
         margin-top: .55rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem;
         border-radius: 10px; padding: .55rem .75rem; font-size: .9rem; font-weight: 700; line-height: 1.55;
@@ -530,7 +588,42 @@
       .filters button[data-age-filter][aria-pressed="true"] { background: #d14d8f; border-color: #d14d8f; color: #fff; }
       .age-hint { font-size: .78rem; color: var(--dim); }
       .tag.age { background: #fce7f3; color: #9d2460; border-color: rgba(209,77,143,.55); }
-      .empty { display: none; padding: 2.5rem 0; text-align: center; color: var(--dim); }
+      .tag.pick { background: var(--gold); border-color: var(--gold); color: #4a3800; border-radius: 999px; }
+      .empty { display: none; max-width: 32rem; margin: 0 auto; padding: 2.8rem 1rem; text-align: center; color: var(--dim); }
+      .empty h2 { font-size: 1.45rem; }
+      .empty p { margin: .55rem 0 0; line-height: 1.7; }
+      .empty-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+      .empty-actions button { border-radius: 999px; padding: .45rem 1rem; font-weight: 900; }
+      #empty-clear { border: 1.5px solid var(--red); background: var(--red); color: #fffaf0; }
+      .empty-actions .empty-alt { border: 1.5px solid var(--border); background: var(--paper); color: var(--green); }
+      /* 載入骨架屏：清單渲染前先占位，渲染完成即移除 */
+      .loading-skeleton { margin-top: 1.4rem; }
+      .loading-skeleton > p { margin: 0; text-align: center; font-size: .9rem; font-weight: 700; color: var(--dim); }
+      .skeleton-grid { margin-top: .8rem; display: grid; gap: .75rem; }
+      @media (min-width: 640px) { .skeleton-grid { grid-template-columns: 1fr 1fr; } }
+      .skeleton-card {
+        display: flex; overflow: hidden; border-radius: 16px;
+        background: rgba(255,250,240,.72); border: 1.5px solid var(--border);
+        animation: skeleton-pulse 1.4s ease-in-out infinite;
+      }
+      .skeleton-stub { flex: 0 0 4.4rem; background: rgba(146,110,58,.16); }
+      .skeleton-body { flex: 1; min-width: 0; padding: 1rem .9rem 1.1rem; }
+      .skeleton-line { height: .75rem; border-radius: 999px; background: rgba(146,110,58,.18); margin-top: .65rem; }
+      .skeleton-line:first-child { margin-top: 0; width: 34%; }
+      .skeleton-line:nth-child(2) { height: 1.05rem; width: 82%; }
+      .skeleton-line:nth-child(3) { width: 58%; }
+      .skeleton-line:nth-child(4) { width: 42%; }
+      @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+      @media (prefers-reduced-motion: reduce) { .skeleton-card { animation: none; } }
+      .back-to-top {
+        position: fixed; right: 1rem; z-index: 40;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
+        width: 2.85rem; height: 2.85rem; border-radius: 50%;
+        border: 1.5px solid rgba(74,56,0,.25); background: var(--gold); color: #4a3800;
+        font-size: 1.25rem; font-weight: 900; line-height: 1;
+        box-shadow: 0 8px 20px rgba(90,60,20,.3);
+      }
+      .back-to-top[hidden] { display: none; }
       .news-empty {
         border: 1.5px dashed rgba(31,77,46,.45); border-radius: 16px;
         background: rgba(255,250,240,.6);
@@ -647,6 +740,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </section>
 
       <noscript>
+        <style>.loading-skeleton { display: none; }</style>
         <section aria-label="網站簡介">
           <h2>全台 22 縣市玩樂情報，每日更新</h2>
           <p>無聊剋星-全台玩樂情報站由大肚子爸爸整理，收錄台北、新北、桃園、台中、台南、高雄、基隆、新竹、苗栗、彰化、南投、雲林、嘉義、屏東、宜蘭、花蓮、台東、澎湖、金門、連江（馬祖）等全台 22 縣市的活動、新開店、演唱會售票、快閃店、百貨特賣、廟會、展覽、電影與在地新聞，適合親子假日去處與週末出遊規劃。請開啟 JavaScript 以切換縣市瀏覽完整清單。</p>
@@ -663,7 +757,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <section class="weekend-picks" id="weekend-picks" aria-label="本週末精選" hidden></section>
 
-      <div class="filters" id="filters" role="group" aria-label="篩選類別">
+      <div class="filter-summary" id="filters" aria-label="篩選摘要">
+        <span class="filter-title">篩選</span>
+        <span class="filter-count" id="filter-count" aria-live="polite">目前 0 筆</span>
+        <span class="active-filters" id="active-filters" aria-label="目前篩選條件"><span class="all-label">全部顯示</span></span>
+        <span class="filter-summary-actions">
+          <button type="button" id="clear-filters" aria-label="清除全部篩選" hidden>清除全部</button>
+          <button type="button" id="filter-toggle" aria-expanded="true" aria-controls="filter-panel" aria-label="收合篩選面板">收合 ▲</button>
+        </span>
+      </div>
+
+      <div class="filters" id="filter-panel" role="group" aria-label="篩選類別">
         <button type="button" data-filter="all" aria-pressed="true">全部<span class="count" data-count-kind="all"></span></button>
         <button type="button" data-filter="event" aria-pressed="false">活動<span class="count" data-count-kind="event"></span></button>
         <button type="button" data-filter="shop" aria-pressed="false">新開店<span class="count" data-count-kind="shop"></span></button>
@@ -708,6 +812,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
+      <div class="loading-skeleton" id="loading-skeleton" aria-busy="true" aria-label="載入玩樂清單中">
+        <p>載入台南玩樂清單中…</p>
+        <div class="skeleton-grid" aria-hidden="true">
+          <div class="skeleton-card"><div class="skeleton-stub"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+          <div class="skeleton-card"><div class="skeleton-stub"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+          <div class="skeleton-card"><div class="skeleton-stub"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+          <div class="skeleton-card"><div class="skeleton-stub"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div></div>
+        </div>
+      </div>
+
       <section class="list-section" aria-labelledby="ongoing-title">
         <h2 id="ongoing-title">進行中<span class="hint">還在展期／已開幕，現在就能去</span></h2>
         <div class="grid" id="ongoing-grid"></div>
@@ -720,7 +834,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <section class="news-empty" id="news-empty" aria-label="新聞"></section>
 
-      <p class="empty" id="empty">這個篩選組合目前沒有項目，放寬一個篩選試試（年齡與友善標籤只在來源或活動性質明確時才標，沒標不代表不適合）。</p>
+      <div class="empty" id="empty" aria-live="polite">
+        <h2>這組條件下沒有項目</h2>
+        <p id="empty-text">這個篩選組合目前沒有項目，放寬一個篩選試試（年齡與友善標籤只在來源或活動性質明確時才標，沒標不代表不適合）。</p>
+        <div class="empty-actions">
+          <button type="button" id="empty-clear" aria-label="清除全部篩選，看全部項目">清除全部篩選</button>
+          <button type="button" class="empty-alt" id="empty-weekend" aria-label="改看本週末的活動">改看本週末</button>
+          <button type="button" class="empty-alt" id="empty-free" aria-label="改看免費活動">改看免費活動</button>
+        </div>
+      </div>
 
       <footer>
         <div class="footer-brand">
@@ -742,6 +864,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="footer-date">資料整理日期：2026-12-17</p>
       </footer>
     </main>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="返回頂部" hidden>↑</button>
 
     <script>
       var TODAY = "2026-12-17";
@@ -15495,7 +15619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       function mapsUrl(item, cityName) {
         return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((cityName?cityName+" ":"") + (item.location || item.title));
       }
-      function card(item, cityKey, reasons) {
+      function card(item, cityKey, reasons, alsoFeatured) {
         if (typeof cityKey !== "string" || !cityKey) cityKey = currentCity;
         if (!Array.isArray(reasons) || reasons.some(function (r) { return typeof r !== "string"; })) reasons = null;
         var cityName = (typeof CITIES !== "undefined" && CITIES[cityKey]) ? CITIES[cityKey].name : "";
@@ -15525,6 +15649,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
           '<div class="body"><div class="tags">' +
           '<span class="tag status-' + status + '">' + (status === "ongoing" ? "● 進行中" : "即將到來") + "</span>" +
           '<span class="tag kind">' + KIND_LABELS[item.kind] + "</span>" +
+          (alsoFeatured && !reasons ? '<span class="tag pick">★ 本週末精選</span>' : "") +
  item.cats.map(function (c) {
             return '<span class="tag cat" data-cat="' + c + '">' + c + "</span>" + pairs.filter(function (pr) { return pr[0] === c; })
               .map(function (pr) { return '<span class="tag sub" data-cat="' + pr[0] + '">' + pr[1] + "</span>"; }).join("");
@@ -16199,6 +16324,63 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
       var KIND_ORDER = { event: 0, shop: 1, news: 2 };
       var kindFilter = "all", catFilter = "all", subFilter = "all", currentCity = "tainan", ALL = [];
       var timeFilter = "all", freeFilter = false, venueFilter = "", familyFilters = {}, ageFilters = [];
+      var featuredItems = [];
+      // 篩選摺疊：手機預設收合、桌機預設展開；摘要列黏在上方顯示條件與筆數。
+      var filtersOpen = window.innerWidth >= 640;
+
+      function activeFilterLabels() {
+        var labels = [];
+        if (kindFilter !== "all") labels.push(KIND_LABELS[kindFilter]);
+        if (catFilter !== "all") labels.push(catFilter + "類");
+        if (subFilter !== "all") labels.push(subFilter);
+        if (timeFilter !== "all") labels.push({ today: "今天", weekend: "本週末", nextweekend: "下週末", month: "本月" }[timeFilter]);
+        ageFilters.forEach(function (g) { labels.push(AGE_LABELS[g]); });
+        if (freeFilter) labels.push("免費");
+        if (venueFilter) labels.push(venueFilter === "indoor" ? "室內" : "戶外");
+        Object.keys(familyFilters).forEach(function (f) {
+          if (familyFilters[f]) labels.push({ family: "親子", stroller: "推車友善", pet: "寵物友善" }[f]);
+        });
+        return labels;
+      }
+      function updateFilterSummary(visible) {
+        document.getElementById("filter-count").textContent = "目前 " + visible + " 筆";
+        var labels = activeFilterLabels();
+        document.getElementById("active-filters").innerHTML = labels.length
+          ? labels.map(function (label) { return '<span class="active-label">' + esc(label) + "</span>"; }).join("")
+          : '<span class="all-label">全部顯示</span>';
+        document.getElementById("clear-filters").hidden = !labels.length;
+      }
+      function setFiltersOpen(open) {
+        filtersOpen = open;
+        document.getElementById("filter-panel").hidden = !open;
+        var toggle = document.getElementById("filter-toggle");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "收合篩選面板" : "展開篩選面板");
+        toggle.textContent = open ? "收合 ▲" : "展開篩選 ▼";
+      }
+      function scrollToFilters() {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("filters").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
+      function clearAllFilters() {
+        kindFilter = "all"; catFilter = "all"; subFilter = "all";
+        timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = [];
+        document.querySelectorAll("[data-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-filter") === "all" ? "true" : "false");
+        });
+        document.querySelectorAll("[data-cat-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-cat-filter") === "all" ? "true" : "false");
+        });
+        document.querySelectorAll("[data-time-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-time-filter") === "all" ? "true" : "false");
+        });
+        document.querySelector("[data-free-filter]").setAttribute("aria-pressed", "false");
+        document.querySelectorAll("[data-venue-filter],[data-family-filter],[data-age-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        renderSubRow();
+        applyFilters();
+      }
 
       function applyFilters() {
         var visible = 0;
@@ -16221,7 +16403,27 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         var newsEmpty = (kindFilter === "all" || kindFilter === "news") && catFilter === "all" && subFilter === "all" && timeFilter === "all" && !freeFilter && !venueFilter && ageFilters.length === 0 && !Object.keys(familyFilters).some(function(f){return familyFilters[f];}) &&
                         !ALL.some(function (i) { return i.kind === "news"; });
         document.getElementById("news-empty").style.display = newsEmpty ? "" : "none";
-        document.getElementById("empty").style.display = visible || newsEmpty ? "none" : "block";
+        var emptyBox = document.getElementById("empty");
+        emptyBox.style.display = visible || newsEmpty ? "none" : "block";
+        if (!visible && !newsEmpty) {
+          var facetsActive = timeFilter !== "all" || freeFilter || venueFilter || ageFilters.length > 0 ||
+            Object.keys(familyFilters).some(function (f) { return familyFilters[f]; });
+          var cityName = CITIES[currentCity].name;
+          document.getElementById("empty-text").textContent = !ALL.length
+            ? cityName + "目前還沒有可顯示的項目，換個縣市看看。"
+            : facetsActive
+              ? "這個時間／年齡／免費／室內外／友善標籤組合下沒有項目，放寬一個篩選試試（年齡與友善標籤只在來源或活動性質明確時才標，沒標不代表不適合）。"
+              : subFilter !== "all"
+                ? cityName + "目前沒有查到的「" + subFilter + "」項目。可以放寬小分類，或清除全部篩選看完整清單。"
+                : catFilter !== "all"
+                  ? "目前沒有「" + catFilter + "」類項目，換個分類試試。"
+                  : kindFilter !== "all"
+                    ? cityName + "目前沒有符合的" + KIND_LABELS[kindFilter] + "，清除篩選看全部項目。"
+                    : "目前沒有項目，清除篩選或換個縣市看看。";
+          document.getElementById("empty-weekend").hidden = !ALL.length || timeFilter === "weekend";
+          document.getElementById("empty-free").hidden = !ALL.length || freeFilter;
+        }
+        updateFilterSummary(visible);
         // 本週末精選只在未套用任何篩選時置頂，篩選後看完整清單。
         var picksBox = document.getElementById("weekend-picks");
         if (picksBox && picksBox.getAttribute("data-has-picks") === "1") {
@@ -16299,14 +16501,15 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         if (code >= 95) return { label: "雷雨", icon: "thunder" };
         return { label: "天氣", icon: "cloud" };
       }
-      function weatherIcon(kind) {
-        var open = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:';
-        if (kind === "sun") return open + '#d97706"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-        if (kind === "rain") return open + '#0369a1"><path d="M20 15.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 16h13Z"/><path d="M8 19l-1 2M12.5 19l-1 2M17 19l-1 2"/></svg>';
-        if (kind === "thunder") return open + '#7c3aed"><path d="M20 14.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 15h13Z"/><path d="M12.5 15 10 19h3l-2.5 3.5"/></svg>';
-        if (kind === "fog") return open + '#64748b"><path d="M4 10h16M6 14h12M8 18h8"/></svg>';
-        if (kind === "snow") return open + '#0284c7"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>';
-        return open + '#64748b"><path d="M20 17.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 18h13Z"/></svg>';
+      function weatherIcon(kind, size, dark) {
+        size = size || 18;
+        var open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:';
+        if (kind === "sun") return open + (dark ? "#fbbf24" : "#d97706") + '"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+        if (kind === "rain") return open + (dark ? "#7dd3fc" : "#0369a1") + '"><path d="M20 15.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 16h13Z"/><path d="M8 19l-1 2M12.5 19l-1 2M17 19l-1 2"/></svg>';
+        if (kind === "thunder") return open + (dark ? "#c4b5fd" : "#7c3aed") + '"><path d="M20 14.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 15h13Z"/><path d="M12.5 15 10 19h3l-2.5 3.5"/></svg>';
+        if (kind === "fog") return open + (dark ? "#cbd5e1" : "#64748b") + '"><path d="M4 10h16M6 14h12M8 18h8"/></svg>';
+        if (kind === "snow") return open + (dark ? "#bae6fd" : "#0284c7") + '"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>';
+        return open + (dark ? "#e2e8f0" : "#64748b") + '"><path d="M20 17.5a4.5 4.5 0 0 0-1.6-8.7 6 6 0 0 0-11.6 1.6A4 4 0 0 0 7 18h13Z"/></svg>';
       }
       function fmtMD(d) { return (d.getMonth() + 1) + "/" + d.getDate(); }
       // 本週末最高降雨機率（無資料回傳 null）。
@@ -16327,18 +16530,46 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         var w = CITY_WEATHER[key];
         if (!box || !w || !w.days.length) { if (box) box.innerHTML = ""; return; }
         var cityName = CITIES[key].name;
+        // 本日最大：今天深色大卡（大字溫度／降雨），其他六天小格，週末淡黃底＋小標示。
+        var todayIdx = 0;
+        w.days.forEach(function (day, idx) {
+          var d = parseDate(WEATHER_START); d.setDate(d.getDate() + idx);
+          if (fmtCalDate(d) === TODAY.replace(/-/g, "")) todayIdx = idx;
+        });
+        var tDay = w.days[todayIdx];
+        var tDate = parseDate(WEATHER_START); tDate.setDate(tDate.getDate() + todayIdx);
+        var tDow = tDate.getDay(), tKind = weatherKind(tDay[0]);
+        var tIsToday = fmtCalDate(tDate) === TODAY.replace(/-/g, "");
+        var tRain = tDay[1] === null || tDay[1] === undefined ? null : tDay[1];
+        var todayHtml = '<div class="weather-today" role="listitem" aria-label="' + (tIsToday ? "今天" : "") +
+          (tDate.getMonth() + 1) + "月" + tDate.getDate() + "日週" + WEEKDAYS[tDow] + "，" + tKind.label + "，" +
+          (tDay[2] === null ? "—" : tDay[2]) + "到" + (tDay[3] === null ? "—" : tDay[3]) + "度，降雨機率" +
+          (tRain === null ? "—" : tRain + "%") + '">' +
+          '<span class="weather-today-icon" title="' + tKind.label + '">' + weatherIcon(tKind.icon, 54, true) + "</span>" +
+          '<div class="weather-today-main">' +
+          '<p class="weather-today-head"><span class="weather-today-label">' + (tIsToday ? "今天" : "週" + WEEKDAYS[tDow]) + "</span>" +
+          '<span class="weather-today-date">' + fmtMD(tDate) + "（週" + WEEKDAYS[tDow] + "）· " + tKind.label + "</span>" +
+          (tDow === 0 || tDow === 6 ? '<span class="weather-weekend-pill">週末</span>' : "") + "</p>" +
+          '<p class="weather-today-temp">' + (tDay[2] === null ? "—" : tDay[2]) + "–" + (tDay[3] === null ? "—" : tDay[3]) + "°C</p>" +
+          '<p class="weather-today-rain' + (tRain !== null && tRain >= 40 ? " high" : "") + '">降雨機率 ' +
+          (tRain === null ? "—" : tRain + "%") + (tRain !== null && tRain >= 40 ? "，記得帶傘" : "") + "</p>" +
+          "</div></div>";
         var cells = w.days.map(function (day, idx) {
+          if (idx === todayIdx) return "";
           var d = parseDate(WEATHER_START); d.setDate(d.getDate() + idx);
           var dow = d.getDay(), kind = weatherKind(day[0]);
-          var isToday = fmtCalDate(d) === TODAY.replace(/-/g, "");
-          return '<div class="weather-day' + (dow === 0 || dow === 6 ? " weekend" : "") + (isToday ? " today" : "") +
+          var isWeekendDay = dow === 0 || dow === 6;
+          var rainProb = day[1] === null || day[1] === undefined ? null : day[1];
+          return '<div class="weather-day' + (isWeekendDay ? " weekend" : "") +
             '" role="listitem" aria-label="' + (d.getMonth() + 1) + "月" + d.getDate() + "日週" + WEEKDAYS[dow] + "，" + kind.label +
-            "，" + day[2] + "到" + day[3] + "度，降雨機率" + day[1] + '%">' +
-            '<span class="wd-name">' + (isToday ? "今天" : "週" + WEEKDAYS[dow]) + "</span>" +
+            "，" + (day[2] === null ? "—" : day[2]) + "到" + (day[3] === null ? "—" : day[3]) + "度，降雨機率" +
+            (rainProb === null ? "—" : rainProb + "%") + '">' +
+            '<span class="wd-name">週' + WEEKDAYS[dow] + "</span>" +
             '<span class="wd-date">' + fmtMD(d) + "</span>" +
-            '<span class="wd-icon" title="' + kind.label + '">' + weatherIcon(kind.icon) + "</span>" +
-            '<span class="wd-rain' + (day[1] >= 40 ? " high" : "") + '">' + day[1] + "%</span>" +
-            '<span class="wd-temp">' + day[2] + "–" + day[3] + "°</span></div>";
+            '<span class="wd-icon" title="' + kind.label + '">' + weatherIcon(kind.icon, 18) + "</span>" +
+            '<span class="wd-rain' + (rainProb !== null && rainProb >= 40 ? " high" : "") + '">' + (rainProb === null ? "—" : rainProb + "%") + "</span>" +
+            '<span class="wd-temp">' + (day[2] === null ? "—" : day[2]) + "–" + (day[3] === null ? "—" : day[3]) + "°</span>" +
+            '<span class="wd-weekend">' + (isWeekendDay ? "週末" : "") + "</span></div>";
         }).join("");
         var rain = weekendRainProb(key);
         var wkLabel = fmtMD(RANGES.weekend[0]) +
@@ -16356,7 +16587,8 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         box.innerHTML =
           '<div class="weather-head"><h3>一週天氣預報<span class="weather-sub"> ' + esc(cityName) +
           ' · 低–高溫 °C · 降雨機率</span></h3><span class="weather-src">Open-Meteo · 更新於 ' + esc(w.fetched) + "</span></div>" +
-          '<div class="weather-days" role="list" aria-label="' + esc(cityName) + '一週天氣預報">' + cells + "</div>" + advice;
+          '<div class="weather-layout" role="list" aria-label="' + esc(cityName) + '一週天氣預報，今天最大">' + todayHtml +
+          '<div class="weather-days">' + cells + "</div></div>" + advice;
         var btn = box.querySelector("[data-weekend-venue]");
         if (btn) btn.addEventListener("click", function () {
           // 天氣決策一鍵篩選：本週末＋室內／戶外，其餘篩選保留可再疊加。
@@ -16368,8 +16600,10 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
           document.querySelectorAll("[data-venue-filter]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-venue-filter") === venueFilter ? "true" : "false");
           });
+          setFiltersOpen(true);
           applyFilters();
-          document.getElementById("filters").scrollIntoView({ behavior: "smooth", block: "start" });
+          // 等精選區收起、篩選面板展開後版面穩定再捲，避免捲過頭。
+          requestAnimationFrame(function () { requestAnimationFrame(scrollToFilters); });
         });
       }
 
@@ -16409,13 +16643,15 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
           seen[k] = true;
           picks.push(entry);
         });
+        featuredItems = picks.map(function (p) { return p.item; });
         box.setAttribute("data-has-picks", picks.length ? "1" : "0");
         if (!picks.length) { box.innerHTML = ""; box.hidden = true; return; }
         var wkLabel = fmtMD(sat) + (fmtMD(sun) !== fmtMD(sat) ? "–" + fmtMD(sun) : "");
         box.innerHTML =
           '<h2><span class="pick-badge">精選</span>本週末精選<span class="pick-range">（' + wkLabel + "）</span></h2>" +
           '<p class="pick-note">週末新登場與免費活動優先挑選' +
-          (rainy ? "；本週末降雨機率偏高，室內活動優先" : "") + "，完整清單在下方。</p>" +
+          (rainy ? "；本週末降雨機率偏高，室內活動優先" : "") +
+          "。這幾場也會出現在下方完整清單，卡片上會標「★ 本週末精選」，是同一場不是兩場。</p>" +
           '<div class="grid">' + picks.map(function (p) { return card(p.item, key, p.reasons); }).join("") + "</div>";
         box.hidden = false;
       }
@@ -16434,6 +16670,8 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         document.getElementById("news-empty").innerHTML = city.newsEmpty;
 
         ALL = city.items.filter(isCurrent);
+        // 先算精選，下方清單同一場才能標「★ 本週末精選」。
+        renderWeekendPicks(key);
         var ongoing = ALL.filter(function (i) { return statusOf(i) === "ongoing"; }).sort(function (a, b) {
           var ea = a.end || "9999-12-31", eb = b.end || "9999-12-31";
           if (ea !== eb) return ea < eb ? -1 : 1;
@@ -16445,8 +16683,8 @@ ageFilters.every(function(g){ return c.getAttribute("data-age").split(" ").index
         });
         // 不可寫 ongoing.map(card)：map 會把 index 與陣列當 cityKey/reasons 傳入，
         // esc(物件) 拋錯會中斷整個 renderCity（卡片、精選、篩選筆數全不顯示）。
-        document.getElementById("ongoing-grid").innerHTML = ongoing.map(function (i) { return card(i, key); }).join("");
-        document.getElementById("upcoming-grid").innerHTML = upcoming.map(function (i) { return card(i, key); }).join("");
+        document.getElementById("ongoing-grid").innerHTML = ongoing.map(function (i) { return card(i, key, null, featuredItems.indexOf(i) !== -1); }).join("");
+        document.getElementById("upcoming-grid").innerHTML = upcoming.map(function (i) { return card(i, key, null, featuredItems.indexOf(i) !== -1); }).join("");
 
         // 篩選按鈕上的數字由該城市實際項目算出，不手寫。
         document.querySelectorAll("[data-count-kind]").forEach(function (el) {
@@ -16466,7 +16704,6 @@ document.querySelectorAll("[data-count-cat]").forEach(function (el) {
         kindFilter = "all"; catFilter = "all"; subFilter = "all";
         timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = [];
         document.querySelectorAll("[data-age-filter]").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
-        renderWeekendPicks(key);
         document.querySelectorAll("[data-time-filter]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-time-filter")==="all"?"true":"false"); });
         document.querySelector("[data-free-filter]").setAttribute("aria-pressed","false");
         document.querySelectorAll("[data-venue-filter],[data-family-filter]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
@@ -16485,6 +16722,8 @@ renderSubRow();
         if (curBtn && document.getElementById("city-others").contains(curBtn)) setCityOthers(true);
         else syncCityMore();
         applyFilters();
+        var skeleton = document.getElementById("loading-skeleton");
+        if (skeleton) skeleton.remove();
       }
 
       document.querySelectorAll("[data-city]").forEach(function (btn) {
@@ -16595,7 +16834,46 @@ renderSubRow();
         });
       });
 
-renderCity("tainan");
+      document.getElementById("filter-toggle").addEventListener("click", function () {
+        setFiltersOpen(!filtersOpen);
+      });
+      document.getElementById("clear-filters").addEventListener("click", clearAllFilters);
+      document.getElementById("empty-clear").addEventListener("click", clearAllFilters);
+      document.getElementById("empty-weekend").addEventListener("click", function () {
+        clearAllFilters();
+        timeFilter = "weekend";
+        document.querySelectorAll("[data-time-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-time-filter") === "weekend" ? "true" : "false");
+        });
+        applyFilters();
+        scrollToFilters();
+      });
+      document.getElementById("empty-free").addEventListener("click", function () {
+        clearAllFilters();
+        freeFilter = true;
+        document.querySelector("[data-free-filter]").setAttribute("aria-pressed", "true");
+        applyFilters();
+        scrollToFilters();
+      });
+
+      // 返回頂部：捲動超過 700px 才出現（捲動容器可能是外層根元素，用 capture 監聽）。
+      var backToTopBtn = document.getElementById("back-to-top");
+      window.addEventListener("scroll", function (e) {
+        var target = e.target;
+        var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0,
+          target && target.scrollTop ? target.scrollTop : 0);
+        backToTopBtn.hidden = y <= 700;
+      }, { passive: true, capture: true });
+      backToTopBtn.addEventListener("click", function () {
+        var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        window.scrollTo({ top: 0, behavior: behavior });
+        if (document.scrollingElement) document.scrollingElement.scrollTo({ top: 0, behavior: behavior });
+        var root = document.querySelector(".hatch-space-root");
+        if (root) root.scrollTo({ top: 0, behavior: behavior });
+      });
+
+      setFiltersOpen(filtersOpen);
+      renderCity("tainan");
     </script>
   </body>
 </html>
