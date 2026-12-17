@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dadupapa.github.io/dadupafun/sitemap.xml
