@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#1f4d2e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1f4d2e" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131a16" />
     <title>無聊剋星-全台玩樂情報站｜全台22縣市活動・新開店・演唱會・快閃・廟會每日更新</title>
     <meta name="description" content="無聊剋星-全台玩樂情報站由大肚子爸爸整理、每日更新：全台 22 縣市活動、新開店、演唱會售票、快閃店、百貨特賣、廟會、展覽、電影與在地新聞，附日期、地點、票價與來源連結，親子假日去處、週末出遊一次查完，可切換縣市瀏覽。" />
     <meta name="keywords" content="全台活動,22縣市活動,假日去處,親子景點,週末去哪玩,新開店,演唱會,演唱會售票,快閃店,百貨特賣,廟會,展覽,市集,節慶活動,台北活動,新北活動,桃園活動,台中活動,台南活動,高雄活動,無聊剋星,大肚子爸爸" />
@@ -103,6 +104,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+    <script>
+      // 顯示設定預載（第三波）：夜間模式未設定過就跟隨系統深色，字體大小記在本機。
+      (function () {
+        try {
+          var night = localStorage.getItem("dadupapa-night-v1");
+          if (night === null) night = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1" : "0";
+          if (night === "1") document.documentElement.setAttribute("data-night", "1");
+          var font = localStorage.getItem("dadupapa-font-v1");
+          if (font === "large" || font === "xlarge") document.documentElement.setAttribute("data-font", font);
+        } catch (e) { /* 存不了就用預設顯示 */ }
+      })();
+    </script>
     <style>
       :root {
         color-scheme: light;
@@ -126,6 +139,10 @@
         --yu: #2f6e2a;   --yu-soft: #e2efdb;   --yu-ink: #1f4d1c;
         --le: #e09a00;   --le-soft: #fceed0;   --le-ink: #7a5200;
         --ink: #33302a;
+        --green-ink: #1f4d2e;
+        --red-ink: #b23a2a;
+        --chip: rgba(146,110,58,.14);
+        --chip-bg: rgba(255,255,255,.5);
         --hand: "LXGW WenKai TC", "Noto Serif TC", serif;
       }
       * { box-sizing: border-box; }
@@ -159,10 +176,10 @@
       .brand-mascot img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
       .brand-name {
         margin: 0; font-family: var(--hand); font-weight: 700;
-        font-size: clamp(1.8rem, 4.6vw, 2.3rem); line-height: 1.12; letter-spacing: .06em; color: var(--green); white-space: nowrap;
+        font-size: clamp(1.8rem, 4.6vw, 2.3rem); line-height: 1.12; letter-spacing: .06em; color: var(--green-ink); white-space: nowrap;
       }
-      .brand-name .accent { color: var(--red); }
-      .brand-sub { margin: .28rem 0 0; font-size: .93rem; font-weight: 700; letter-spacing: .06em; color: var(--red); }
+      .brand-name .accent { color: var(--red-ink); }
+      .brand-sub { margin: .28rem 0 0; font-size: .93rem; font-weight: 700; letter-spacing: .06em; color: var(--red-ink); }
       .fb-link {
         display: inline-flex; align-items: center; gap: .42rem; margin-top: .55rem;
         padding: .34rem .85rem; border-radius: 999px; text-decoration: none;
@@ -230,7 +247,7 @@
         column-gap: .3rem; min-width: 0;
         border: 1.5px solid transparent; border-radius: 16px;
         padding: .5rem .25rem .45rem;
-        background: rgba(255,255,255,.45); color: var(--green);
+        background: rgba(255,255,255,.45); color: var(--green-ink);
         font-size: 1.08rem; font-weight: 700; font-family: var(--hand);
         letter-spacing: .06em; line-height: 1.15;
       }
@@ -247,7 +264,7 @@
       .city-switch[hidden] { display: none; }
       .city-others { margin-top: .45rem; }
       .city-switch button.city-more {
-        border: 1.5px dashed var(--gold); color: var(--red);
+        border: 1.5px dashed var(--gold); color: var(--red-ink);
         background: rgba(255,250,240,.55);
       }
       .city-switch button.city-more.has-current { border-color: var(--red); background: rgba(178,58,42,.10); }
@@ -286,7 +303,7 @@
       }
 
       .lede { margin: .7rem 0 0; font-size: .95rem; line-height: 1.65; color: var(--dim); }
-      .lede strong { color: var(--green); }
+      .lede strong { color: var(--green-ink); }
 
       /* 前言：蠟筆手繪風卡片 */
       .preface {
@@ -310,7 +327,7 @@
       }
       .preface .preface-sign {
         margin-top: .7rem; text-align: right;
-        font-size: 1.05rem; font-weight: 700; letter-spacing: .08em; color: var(--red);
+        font-size: 1.05rem; font-weight: 700; letter-spacing: .08em; color: var(--red-ink);
       }
       .preface .wish-note {
         margin-top: .85rem; padding-top: .75rem; text-align: center;
@@ -318,7 +335,7 @@
         font-size: 1rem; line-height: 1.7; color: #3d4a38;
       }
       .preface .wish-note a {
-        font-weight: 700; color: var(--red); white-space: nowrap;
+        font-weight: 700; color: var(--red-ink); white-space: nowrap;
         text-decoration: underline; text-decoration-color: var(--gold);
         text-decoration-thickness: 2px; text-underline-offset: 3px;
       }
@@ -335,7 +352,7 @@
       }
       .today h2 { font-size: 1.45rem; }
       .today h2::before { content: "✶ "; color: var(--gold); }
-      .today h2 .today-date { margin-left: .5rem; font-family: "Noto Sans TC", sans-serif; font-size: .88rem; font-weight: 700; color: var(--red); vertical-align: middle; }
+      .today h2 .today-date { margin-left: .5rem; font-family: "Noto Sans TC", sans-serif; font-size: .88rem; font-weight: 700; color: var(--red-ink); vertical-align: middle; }
       .today ul { margin: .35rem 0 0; padding: 0; list-style: none; }
       .today li {
         display: flex; gap: .6rem; align-items: baseline;
@@ -348,9 +365,9 @@
         transform: translateY(-.08rem);
       }
       .today li p { margin: 0; }
-      .today strong { font-weight: 900; color: var(--green); }
+      .today strong { font-weight: 900; color: var(--green-ink); }
       .today a {
-        font-weight: 700; color: var(--green); white-space: nowrap;
+        font-weight: 700; color: var(--green-ink); white-space: nowrap;
         text-decoration: underline; text-decoration-color: var(--gold);
         text-decoration-thickness: 2px; text-underline-offset: 3px;
       }
@@ -365,8 +382,8 @@
         box-shadow: 0 6px 18px rgba(90,60,20,.16);
         backdrop-filter: blur(8px);
       }
-      .filter-title { font-family: var(--hand); font-size: 1.08rem; font-weight: 700; color: var(--green); white-space: nowrap; }
-      .filter-count { font-size: .9rem; font-weight: 900; color: var(--red); white-space: nowrap; }
+      .filter-title { font-family: var(--hand); font-size: 1.08rem; font-weight: 700; color: var(--green-ink); white-space: nowrap; }
+      .filter-count { font-size: .9rem; font-weight: 900; color: var(--red-ink); white-space: nowrap; }
       .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
       .active-filters .active-label {
         border-radius: 999px; background: var(--gold); color: #4a3800;
@@ -390,7 +407,7 @@
       /* 非分類篩選（活動/新開店/新聞、時間、條件）選取時用墨色，與分類色區隔 */
       .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
       .subfilters { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; width: 100%; }
-      .subfilters .sub-label { font-size: .82rem; font-weight: 900; color: var(--green); margin-right: .1rem; }
+      .subfilters .sub-label { font-size: .82rem; font-weight: 900; color: var(--green-ink); margin-right: .1rem; }
       .subfilters button { padding: .28rem .8rem; font-size: .86rem; background: transparent; }
       .subfilters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
       /* 大分類篩選：未選淺底深字、選取實心，與卡片標籤同色（見下方 .tag.cat/.tag.sub） */
@@ -428,7 +445,7 @@
       .filters .count { margin-left: .3rem; font-size: .78rem; opacity: .75; }
 
       section { margin-top: 1.7rem; }
-      h2 { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 1.7rem; color: var(--green); }
+      h2 { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 1.7rem; color: var(--green-ink); }
       .list-section h2::before { content: "✶ "; color: var(--gold); }
       h2 .hint { margin-left: .5rem; font-family: "Noto Sans TC", sans-serif; font-size: .85rem; font-weight: 500; color: var(--dim); vertical-align: middle; }
       .grid { margin-top: .8rem; display: grid; gap: .75rem; }
@@ -465,12 +482,6 @@
         border: 1.5px solid transparent;
         padding: .1rem .45rem; font-size: .75rem; font-weight: 900;
       }
-      /* 活動/新開店/新聞：中性虛線章，不跟分類色混 */
-      .tag.kind {
-        transform: rotate(-1deg);
-        background: var(--paper); color: #4a4238;
-        border-style: dashed; border-color: #8a7a63;
-      }
       /* 六大分類實心色，一眼分得出來 */
       .tag.cat { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
       .tag.cat[data-cat="食"] { background: var(--shi); border-color: var(--shi); }
@@ -479,22 +490,11 @@
       .tag.cat[data-cat="行"] { background: var(--xing); border-color: var(--xing); }
       .tag.cat[data-cat="育"] { background: var(--yu); border-color: var(--yu); }
       .tag.cat[data-cat="樂"] { background: var(--le); border-color: var(--le); color: #33270a; }
-      /* 小分類：同色系淺底深字＋同色框 */
-      .tag.sub { background: #fff; color: #4a4238; border-color: #8a7a63; }
-      .tag.sub[data-cat="食"] { background: var(--shi-soft); color: var(--shi-ink); border-color: var(--shi); }
-      .tag.sub[data-cat="衣"] { background: var(--yi-soft); color: var(--yi-ink); border-color: var(--yi); }
-      .tag.sub[data-cat="住"] { background: var(--zhu-soft); color: var(--zhu-ink); border-color: var(--zhu); }
-      .tag.sub[data-cat="行"] { background: var(--xing-soft); color: var(--xing-ink); border-color: var(--xing); }
-      .tag.sub[data-cat="育"] { background: var(--yu-soft); color: var(--yu-ink); border-color: var(--yu); }
-      .tag.sub[data-cat="樂"] { background: var(--le-soft); color: var(--le-ink); border-color: var(--le); }
       .subfilters[hidden] { display: none; }
       /* 進行中/即將到來：黑白，與分類色區隔 */
       .tag.status-ongoing { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
       .tag.status-upcoming { background: #fff; color: var(--ink); border-color: var(--ink); }
-      .tag.concert { background: var(--le); border-color: var(--le); color: #33270a; }
-      .tag.ticket { background: #fff; color: #4a4238; border-color: #8a7a63; }
-      .tag.ticket.off { background: transparent; color: #8a7a63; border-style: dashed; border-color: #b8a888; }
-      .ticket-line { font-weight: 700; color: var(--green); }
+      .ticket-line { font-weight: 700; color: var(--green-ink); }
       h3 { margin: .35rem 0 0; font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.13rem; line-height: 1.35; color: #27402c; }
       .summary { margin: .3rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--dim); }
       dl { margin: .55rem 0 0; font-size: .9rem; line-height: 1.55; }
@@ -504,10 +504,10 @@
       .when { font-weight: 700; }
       .time { color: var(--dim); }
       .where { color: var(--dim); }
-      .price { font-weight: 700; color: var(--red); }
+      .price { font-weight: 700; color: var(--red-ink); }
       .source {
         display: inline-flex; align-items: center; gap: .3rem; min-height: 2.25rem;
-        margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--green);
+        margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--green-ink);
         text-decoration: underline; text-decoration-color: var(--gold);
         text-decoration-thickness: 2px; text-underline-offset: 4px;
       }
@@ -515,7 +515,7 @@
       /* 一週天氣預報（本日摘要內）：週末降雨高提示優先室內 */
       .weather-week { margin-top: .55rem; border-top: 1.5px dashed var(--border); padding-top: .6rem; }
       .weather-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .6rem; }
-      .weather-head h3 { margin: 0; font-family: var(--hand); font-size: 1.08rem; color: var(--green); }
+      .weather-head h3 { margin: 0; font-family: var(--hand); font-size: 1.08rem; color: var(--green-ink); }
       .weather-head .weather-sub { font-family: "Noto Sans TC", sans-serif; font-size: .78rem; font-weight: 700; color: var(--dim); }
       .weather-head .weather-src { font-size: .75rem; color: var(--dim); }
       /* 視覺層級：本日深色大卡最大最突出，其他六天小格；週末只留淡黃底與小標示 */
@@ -601,7 +601,6 @@
       .filters button[data-age-filter] { background: #fce7f3; border-color: rgba(209,77,143,.55); color: #9d2460; }
       .filters button[data-age-filter][aria-pressed="true"] { background: #d14d8f; border-color: #d14d8f; color: #fff; }
       .age-hint { font-size: .78rem; color: var(--dim); }
-      .tag.age { background: #fce7f3; color: #9d2460; border-color: rgba(209,77,143,.55); }
       .tag.pick { background: var(--gold); border-color: var(--gold); color: #4a3800; border-radius: 999px; }
       .empty { display: none; max-width: 32rem; margin: 0 auto; padding: 2.8rem 1rem; text-align: center; color: var(--dim); }
       .empty h2 { font-size: 1.45rem; }
@@ -609,7 +608,7 @@
       .empty-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
       .empty-actions button { border-radius: 999px; padding: .45rem 1rem; font-weight: 900; }
       #empty-clear { border: 1.5px solid var(--red); background: var(--red); color: #fffaf0; }
-      .empty-actions .empty-alt { border: 1.5px solid var(--border); background: var(--paper); color: var(--green); }
+      .empty-actions .empty-alt { border: 1.5px solid var(--border); background: var(--paper); color: var(--green-ink); }
       /* 載入骨架屏：清單渲染前先占位，渲染完成即移除 */
       .loading-skeleton { margin-top: 1.4rem; }
       .loading-skeleton > p { margin: 0; text-align: center; font-size: .9rem; font-weight: 700; color: var(--dim); }
@@ -643,14 +642,11 @@
         background: rgba(255,250,240,.6);
         padding: 1.1rem 1.2rem; color: var(--dim); line-height: 1.7; font-size: .95rem;
       }
-      .news-empty h2 { color: var(--green); font-size: 1.4rem; }
+      .news-empty h2 { color: var(--green-ink); font-size: 1.4rem; }
       .news-empty p { margin: .45rem 0 0; }
-      .news-empty a { color: var(--red); font-weight: 700; text-underline-offset: 3px; }
-      /* 免費/室內外/親子等附屬標籤：中性框，不搶分類色 */
-      .tag.free, .tag.venue, .tag.family { background: #fff; color: #5c4f3a; border-color: #c9b896; }
-      .tag.city { background: #efe6d2; color: #4a4238; border-color: #b8a888; }
+      .news-empty a { color: var(--red-ink); font-weight: 700; text-underline-offset: 3px; }
       .actions { display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: center; }
-      .actions a { font-size: .88rem; font-weight: 700; color: var(--green); }
+      .actions a { font-size: .88rem; font-weight: 700; color: var(--green-ink); }
       footer { margin-top: 2.6rem; text-align: center; font-size: .8rem; line-height: 1.7; color: var(--dim); }
       .footer-brand { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-bottom: .7rem; }
       .footer-brand img {
@@ -660,9 +656,9 @@
       }
       .footer-brand .footer-name {
         font-family: var(--hand); font-weight: 700; font-size: 1.3rem;
-        letter-spacing: .14em; color: var(--green);
+        letter-spacing: .14em; color: var(--green-ink);
       }
-      footer .copyright { font-weight: 700; color: var(--green); }
+      footer .copyright { font-weight: 700; color: var(--green-ink); }
       .legal {
         margin: 1.1rem auto 0; max-width: 42rem; text-align: left;
         background: var(--paper); border: 1.5px dashed rgba(31,77,46,.5);
@@ -672,16 +668,16 @@
       }
       .legal h2 {
         margin: 0 0 .6rem; text-align: center; font-size: 1.25rem;
-        letter-spacing: .1em; color: var(--green);
+        letter-spacing: .1em; color: var(--green-ink);
       }
       .legal ol { margin: 0; padding-left: 1.35em; }
       .legal li { margin: .35rem 0; padding-left: .15em; }
-      .legal li::marker { color: var(--red); font-weight: 900; }
-      .legal strong { color: var(--green); }
+      .legal li::marker { color: var(--red-ink); font-weight: 900; }
+      .legal strong { color: var(--green-ink); }
       .legal .copyright-line {
         margin: .85rem 0 0; padding-top: .7rem; text-align: center;
         border-top: 1px dashed var(--border);
-        font-weight: 900; letter-spacing: .04em; color: var(--green);
+        font-weight: 900; letter-spacing: .04em; color: var(--green-ink);
       }
       .footer-date { margin: .8rem 0 0; }
 
@@ -736,7 +732,7 @@
       }
       @media (min-width: 640px) { .map-fallback { height: 440px; } }
       .map-fallback[hidden] { display: none; }
-      .map-fallback h3 { font-family: var(--hand); font-size: 1.35rem; color: var(--green); }
+      .map-fallback h3 { font-family: var(--hand); font-size: 1.35rem; color: var(--green-ink); }
       .map-fallback p { margin: 0; max-width: 26rem; font-size: .92rem; }
       .map-fallback button {
         border: 0; border-radius: 999px; background: var(--red); color: #fffaf0;
@@ -771,7 +767,7 @@
       }
       .map-controls button svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
       #map-my-location { border: 0; background: var(--red); color: #fffaf0; }
-      #map-city-center { border: 1.5px solid var(--border); background: var(--paper); color: var(--green); }
+      #map-city-center { border: 1.5px solid var(--border); background: var(--paper); color: var(--green-ink); }
       .map-geo-msg { margin: .5rem 0 0; font-size: .88rem; font-weight: 900; color: var(--gold-ink); }
       .map-geo-msg[hidden] { display: none; }
       .map-legend {
@@ -786,7 +782,6 @@
         width: 1.55rem; height: 1.55rem; padding: 0; border-radius: 50%;
         color: #fff; font-size: .8rem;
       }
-      .tag.no-coord { background: #fff; color: #5c4f3a; border-color: #c9b896; }
       .tag.ending-soon { background: #c0392b; border-color: #c0392b; color: #fff; border-radius: 999px; }
       .card.map-highlighted { border-color: var(--gold); border-width: 2.5px; box-shadow: 0 0 0 3px rgba(237,169,31,.45), 0 4px 16px rgba(90,60,20,.12); }
       .map-grid .card, .cal-grid .card { scroll-margin-top: 6.5rem; }
@@ -829,8 +824,8 @@
       .cal-cell.selected { background: var(--ink); color: var(--paper); box-shadow: 0 4px 12px rgba(51,48,42,.35); }
       .cal-cell.today:not(.selected) { box-shadow: inset 0 0 0 2px var(--red); }
       .cal-cell .cal-day { font-family: var(--hand); font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
-      .cal-cell.today:not(.selected) .cal-day { color: var(--red); }
-      .cal-cell .cal-today { font-size: .62rem; font-weight: 900; line-height: 1.2; color: var(--red); }
+      .cal-cell.today:not(.selected) .cal-day { color: var(--red-ink); }
+      .cal-cell .cal-today { font-size: .62rem; font-weight: 900; line-height: 1.2; color: var(--red-ink); }
       .cal-cell.selected .cal-today { color: var(--gold); }
       .cal-cell .cal-count {
         margin-top: .15rem; border-radius: 999px; padding: .05rem .45rem;
@@ -856,11 +851,142 @@
         font-weight: 700; color: var(--dim); vertical-align: middle;
       }
       .cal-empty { max-width: 28rem; margin: 0 auto; padding: 2.2rem 1rem; text-align: center; color: var(--dim); }
-      .cal-empty h3 { font-family: var(--hand); font-size: 1.3rem; color: var(--green); }
+      .cal-empty h3 { font-family: var(--hand); font-size: 1.3rem; color: var(--green-ink); }
       .cal-empty p { margin: .5rem 0 0; line-height: 1.7; }
       .cal-empty .empty-actions button { border-radius: 999px; padding: .45rem 1rem; font-weight: 900; }
       .cal-empty .cal-empty-sat { border: 1.5px solid var(--red); background: var(--red); color: #fffaf0; }
-      .cal-empty .cal-empty-clear { border: 1.5px solid var(--border); background: var(--paper); color: var(--green); }
+      .cal-empty .cal-empty-clear { border: 1.5px solid var(--border); background: var(--paper); color: var(--green-ink); }
+
+      /* ===== 第三波（2026-12-18 同步自玩樂空間）：一鍵找活動、複製分享文字、夜間模式、字體大小 ===== */
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      /* 顯示設定：夜間模式＋字體大小（標準／大／特大），放在縣市切換列右上 */
+      .display-controls { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+      .display-controls button {
+        display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem;
+        border: 1.5px solid var(--border); border-radius: 999px; padding: .3rem .8rem;
+        background: var(--chip-bg); color: var(--dim); font-size: .88rem; font-weight: 900;
+      }
+      .display-controls button svg { width: .95rem; height: .95rem; flex: 0 0 auto; }
+      #night-toggle[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #4a3800; }
+      .font-scale-label { font-size: .8rem; font-weight: 900; color: var(--dim); }
+      .font-scale { display: inline-flex; border: 1.5px solid var(--border); border-radius: 999px; padding: .15rem; background: var(--chip-bg); }
+      .font-scale button { border: 0; background: transparent; min-height: 1.95rem; padding: .15rem .65rem; }
+      .font-scale button[aria-pressed="true"] { background: var(--green); color: #fffaf0; }
+      /* 字體大小三段：等比放大（版面用 rem，手機不爆版） */
+      html[data-font="large"] { font-size: 112.5%; }
+      html[data-font="xlarge"] { font-size: 125%; }
+
+      /* 一鍵找活動：常見情境一顆按鈕套用整組條件，附目前縣市筆數，再點一次取消 */
+      .preset-row { margin-top: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+      .preset-title { font-family: var(--hand); font-size: 1.15rem; font-weight: 700; color: var(--green-ink); margin-right: .15rem; }
+      .preset-title::before { content: "✶ "; color: var(--gold); }
+      .preset-row button {
+        display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem;
+        border: 1.5px solid var(--border); border-radius: 999px; padding: .35rem .85rem;
+        background: var(--chip-bg); color: var(--text); font-size: .92rem; font-weight: 900;
+      }
+      .preset-row button .preset-count {
+        border-radius: 999px; background: var(--gold); color: #4a3800;
+        padding: .05rem .5rem; font-size: .78rem; font-weight: 900; line-height: 1.4;
+      }
+      .preset-row button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fffaf0; box-shadow: 0 4px 12px rgba(178,58,42,.3); }
+      .preset-row button[aria-pressed="true"] .preset-count { background: rgba(255,250,240,.28); color: #fffaf0; }
+
+      /* 卡片複製分享文字：貼到 LINE／訊息 */
+      .copy-share {
+        display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem;
+        border: 0; border-radius: 999px; padding: .3rem .85rem; margin-top: .35rem;
+        background: var(--chip); color: var(--text); font-size: .88rem; font-weight: 900;
+      }
+      .copy-share svg { width: .95rem; height: .95rem; flex: 0 0 auto; }
+      .copy-share.done { background: #1d7a4f; color: #fff; }
+      .copy-share.failed { background: #c0392b; color: #fff; }
+
+      /* 卡片標籤層級重設計：狀態最醒目 → 大分類六色（小分類併入同顆）→ 輔助資訊短字列，不再一排彩色標籤 */
+      .tags { gap: .4rem; align-items: center; }
+      .tag { padding: .16rem .55rem; font-size: .78rem; border-radius: 6px; line-height: 1.35; }
+      .tag.status-ongoing, .tag.status-upcoming {
+        border-radius: 999px; padding: .22rem .75rem; font-size: .86rem; letter-spacing: .05em;
+      }
+      .tag.cat .cat-sub {
+        margin-left: .4rem; padding-left: .4rem; font-weight: 700;
+        border-left: 1.5px solid rgba(255,250,240,.55);
+      }
+      .tag.cat[data-cat="樂"] .cat-sub { border-left-color: rgba(51,39,10,.4); }
+      .meta-line {
+        margin-top: .4rem; display: flex; flex-wrap: wrap; align-items: center;
+        gap: .1rem .45rem; font-size: .8rem; font-weight: 700; line-height: 1.5; color: var(--dim);
+      }
+      .meta-line .meta-sep { opacity: .5; font-weight: 400; }
+      .meta-line .meta-free { color: var(--red-ink); font-weight: 900; }
+      .meta-line .meta-age { color: #9d2460; font-weight: 900; }
+      .meta-line .meta-alert { color: var(--red-ink); font-weight: 900; }
+      .reasons .tag.reason { font-size: .74rem; padding: .12rem .55rem; }
+
+      /* 夜間模式：深綠紙面，六色標籤與票根色不變、只換底與墨色，狀態維持黑白最醒目 */
+      html[data-night="1"] {
+        color-scheme: dark;
+        --bg: #131a16;
+        --paper: #1e2a22;
+        --text: #f2ecdc;
+        --dim: #b3bfae;
+        --border: #3a4a3e;
+        --green: #2e6b42;
+        --green-soft: #22392a;
+        --green-ink: #9fd8ae;
+        --red: #c0452f;
+        --red-soft: #3d211a;
+        --red-ink: #ffa08c;
+        --gold-soft: #3d2f10;
+        --gold-ink: #f5c86b;
+        --chip: rgba(255,255,255,.1);
+        --chip-bg: rgba(255,255,255,.07);
+        --shi: #c0392b;  --shi-soft: #3d1d16;  --shi-ink: #ffb59d;
+        --yi: #7c46c9;   --yi-soft: #2c1e45;   --yi-ink: #cdb2f5;
+        --zhu: #2a6fc0;  --zhu-soft: #16283d;  --zhu-ink: #a8cdf5;
+        --xing: #128a99; --xing-soft: #12333a; --xing-ink: #8fd8e2;
+        --yu: #3d8a36;   --yu-soft: #1c3319;   --yu-ink: #a9dba0;
+        --le: #e09a00;   --le-soft: #3a2c08;   --le-ink: #f5c86b;
+      }
+      html[data-night="1"] body { background-image: radial-gradient(rgba(237,169,31,.05) 1px, transparent 1.5px), radial-gradient(rgba(159,216,174,.04) 1px, transparent 1.5px); }
+      html[data-night="1"] button:focus-visible, html[data-night="1"] a:focus-visible,
+      html[data-night="1"] .search-box input:focus-visible { outline-color: var(--gold); }
+      html[data-night="1"] .city-picker { background: rgba(255,255,255,.04); }
+      html[data-night="1"] .city-switch button { background: rgba(255,255,255,.06); }
+      html[data-night="1"] .city-switch button[aria-pressed="true"] { background: var(--green); }
+      html[data-night="1"] .city-switch button.city-more { background: rgba(255,255,255,.04); }
+      html[data-night="1"] .preface, html[data-night="1"] .legal, html[data-night="1"] .news-empty { border-color: rgba(159,216,174,.45); }
+      html[data-night="1"] .preface p, html[data-night="1"] .preface .wish-note { color: var(--text); }
+      html[data-night="1"] .filter-summary { background: rgba(30,42,34,.94); }
+      html[data-night="1"] .filters button { background: rgba(255,255,255,.06); }
+      html[data-night="1"] .filters button[aria-pressed="true"],
+      html[data-night="1"] .subfilters button[aria-pressed="true"] { background: #e9e2cf; border-color: #e9e2cf; color: #1c241e; }
+      html[data-night="1"] .filters button[data-age-filter] { background: #3d1a2c; color: #f5a8cc; }
+      html[data-night="1"] .filters button[data-age-filter][aria-pressed="true"] { background: #d14d8f; border-color: #d14d8f; color: #fff; }
+      html[data-night="1"] .meta-line .meta-age { color: #f5a8cc; }
+      html[data-night="1"] .search-box input { background: rgba(255,255,255,.07); }
+      html[data-night="1"] .view-switch { background: rgba(255,255,255,.06); }
+      html[data-night="1"] h3, html[data-night="1"] .map-selected .ms-title { color: var(--text); }
+      html[data-night="1"] .tag.status-ongoing { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+      html[data-night="1"] .tag.status-upcoming { background: #fff; border-color: #fff; color: #111; }
+      html[data-night="1"] .weather-day { background: rgba(255,255,255,.05); }
+      html[data-night="1"] .weather-day.weekend { background: #4a3d14; }
+      html[data-night="1"] .weather-day .wd-weekend { color: var(--gold-ink); }
+      html[data-night="1"] .weather-day .wd-rain.high { color: #7dd3fc; }
+      html[data-night="1"] .weekend-advice.rainy { background: #12303f; color: #bfe3f5; }
+      html[data-night="1"] .weekend-advice.stable { background: #3d2f10; color: #f5d78a; }
+      html[data-night="1"] .skeleton-card { background: rgba(255,255,255,.05); }
+      html[data-night="1"] .news-empty { background: rgba(255,255,255,.04); }
+      html[data-night="1"] .map-selected .ms-search { background: rgba(255,255,255,.1); color: #93c5f5; }
+      html[data-night="1"] .map-selected .ms-close { background: rgba(255,255,255,.1); }
+      html[data-night="1"] .cal-quick button { background: rgba(255,255,255,.08); color: var(--text); }
+      html[data-night="1"] .cal-cell { background: rgba(255,255,255,.05); color: var(--text); }
+      html[data-night="1"] .cal-cell.weekend { background: #4a3d14; }
+      html[data-night="1"] .cal-cell.selected { background: var(--gold); color: #4a3800; }
+      html[data-night="1"] .cal-cell.selected .cal-count { background: #4a3800; color: var(--gold); }
+      html[data-night="1"] .cal-cell.selected .cal-today { color: #7a2d1a; }
+      html[data-night="1"] .cal-nav button.cal-this-month { background: rgba(255,255,255,.14); color: #4a3800; }
     </style>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -894,6 +1020,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="city-picker-head">
           <h2 id="city-picker-title">全台 22 縣市</h2>
           <p>點縣市切換整頁情報 · 嘉義、新竹為市＋縣合併，共 20 個切換單位</p>
+          <div class="display-controls" role="group" aria-label="顯示設定">
+            <button type="button" id="night-toggle" aria-pressed="false" aria-label="開啟夜間模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>夜間模式</button>
+            <span class="font-scale-label" aria-hidden="true">字體</span>
+            <span class="font-scale" role="group" aria-label="字體大小">
+              <button type="button" data-font-scale="standard" aria-pressed="true" aria-label="字體大小：標準">標準</button>
+              <button type="button" data-font-scale="large" aria-pressed="false" aria-label="字體大小：大">大</button>
+              <button type="button" data-font-scale="xlarge" aria-pressed="false" aria-label="字體大小：特大">特大</button>
+            </span>
+          </div>
         </div>
         <div class="city-switch" role="group" aria-label="切換縣市">
           <button type="button" data-city="taipei" aria-pressed="false" aria-label="台北（牛肉麵）"><span class="city-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path class="ic-a" d="M31 3 23 14M40 5 28 15"/><path class="ic-s" d="M21 14c-1.5 3 1.5 4 0 7M26 14c-1.5 3 1.5 4 0 7"/><path class="ic-f" d="M10 25a14 7 0 0 1 28 0Z"/><rect class="ic-r" x="12" y="19" width="6.5" height="5" rx="1.5"/><rect class="ic-r" x="30" y="18" width="6.5" height="5" rx="1.5"/><circle class="ic-g" cx="24" cy="21" r="2"/><path class="ic-r" d="M6 26h36c-1 9-8 14-18 14S7 35 6 26Z"/><path class="ic-s" d="M16 44h16"/></svg></span><span class="city-name">台北</span></button>
@@ -948,6 +1083,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="lede" id="lede"></p>
 
       <section class="weekend-picks" id="weekend-picks" aria-label="本週末精選" hidden></section>
+
+      <div class="preset-row" id="preset-row" role="group" aria-label="一鍵組合篩選">
+        <span class="preset-title">一鍵找活動</span>
+      </div>
 
       <div class="filter-summary" id="filters" aria-label="篩選摘要">
         <span class="filter-title">篩選</span>
@@ -1104,6 +1243,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </main>
 
     <button type="button" class="back-to-top" id="back-to-top" aria-label="返回頂部" hidden>↑</button>
+    <span class="sr-only" id="copy-live" aria-live="polite"></span>
 
     <script>
       var TODAY = "2026-12-17";
@@ -15778,6 +15918,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         return (m && m[item.title]) || [];
       }
 
+      // 年齡短字：連續段合併（0–2＋3–6＝0–6歲），三段全適合標全年齡，卡片不擠。
+      function ageShort(ages) {
+        var has = function (g) { return ages.indexOf(g) !== -1; };
+        if (has("0-2") && has("3-6") && has("6+")) return "全年齡";
+        if (has("0-2") && has("3-6")) return "0–6歲";
+        if (has("3-6") && has("6+")) return "3歲+";
+        return ages.map(function (g) { return AGE_LABELS[g]; }).join("・");
+      }
+
       var KIND_LABELS = { event: "活動", shop: "新開店", news: "新聞" };
 
       function relLabel(item) {
@@ -15886,35 +16035,53 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         var endingSoon = daysToEnd !== null && daysToEnd >= 0 && daysToEnd <= 3;
         var ages = agesOf(item, cityKey);
         var pairs = subsOf(item);
+        // 標籤層級（2026-12-18 重設計）：第一層狀態最醒目＋急迫提醒，第二層大分類六色
+        // （小分類併入同一顆），其餘輔助資訊（主分類／售票／免費／室內外／親子推車寵物／
+        // 年齡）改成一行短字，不再一排彩色標籤擠在一起，手機不爆版。
+        var meta = [{ t: KIND_LABELS[item.kind] }];
+        if (item.ticketTag) meta.push({ t: item.ticketTag, c: /已取消|已售完/.test(item.ticketTag) ? "meta-alert" : (item.ticketTag === "免費" ? "meta-free" : "") });
+        else if (free) meta.push({ t: "免費", c: "meta-free" });
+        if (venues.length) meta.push({ t: venues.length === 2 ? "室內外" : (venues[0] === "indoor" ? "室內" : "戶外") });
+        fam.forEach(function (f) { meta.push({ t: ({ family: "親子", stroller: "推車", pet: "寵物" })[f] }); });
+        if (ages.length) meta.push({ t: ageShort(ages), c: "meta-age" });
+        if (opts.noCoord) meta.push({ t: "座標未確認" });
+        if (cityKey !== currentCity) meta.push({ t: cityName });
+        var metaHtml = '<div class="meta-line">' + meta.map(function (m) {
+          return "<span" + (m.c ? ' class="' + m.c + '"' : "") + ">" + esc(m.t) + "</span>";
+        }).join('<span class="meta-sep" aria-hidden="true">·</span>') + "</div>";
         return '<article class="card' + (reasons ? " featured" : "") + (opts.highlighted ? " map-highlighted" : "") + '"' +
           (opts.anchorId ? ' id="' + opts.anchorId + '"' : "") +
           ' data-idx="' + (typeof item._idx === "number" ? item._idx : "") + '" data-kind="' + item.kind + '" data-cat="' + item.cats.join(" ") + '" data-sub="' + subNames(item).join(" ") + '" data-status="' + status + '" data-concert="' + (item.concert? "1": "0") + '" data-time="' + timeFlags(item).join(" ") + '" data-free="' + (free?"1":"0") + '" data-venue="' + venues.join(" ") + '" data-family="' + fam.join(" ") + '" data-age="' + ages.join(" ") + '">' +
           stub +
           '<div class="body"><div class="tags">' +
-          '<span class="tag status-' + status + '">' + (status === "ongoing" ? "● 進行中" : "即將到來") + "</span>" +
-          '<span class="tag kind">' + KIND_LABELS[item.kind] + "</span>" +
+          '<span class="tag status-' + status + '">' + (status === "ongoing" ? "● 進行中" : "○ 即將到來") + "</span>" +
           (typeof opts.mapNumber === "number" ? '<span class="tag map-number" style="background:' + pinColorOf(item) + '" aria-label="地圖編號 ' + opts.mapNumber + '">' + opts.mapNumber + "</span>" : "") +
-          (opts.noCoord ? '<span class="tag no-coord">座標未確認</span>' : "") +
           (endingSoon ? '<span class="tag ending-soon">' + (daysToEnd === 0 ? "今天最後一天" : "剩 " + daysToEnd + " 天結束") + "</span>" : "") +
           (alsoFeatured && !reasons ? '<span class="tag pick">★ 本週末精選</span>' : "") +
- item.cats.map(function (c) {
-            return '<span class="tag cat" data-cat="' + c + '">' + c + "</span>" + pairs.filter(function (pr) { return pr[0] === c; })
-              .map(function (pr) { return '<span class="tag sub" data-cat="' + pr[0] + '">' + pr[1] + "</span>"; }).join("");
+          item.cats.map(function (c) {
+            var subs = pairs.filter(function (pr) { return pr[0] === c; }).map(function (pr) { return pr[1]; });
+            return '<span class="tag cat" data-cat="' + c + '">' + c +
+              (subs.length ? '<span class="cat-sub">' + subs.join("・") + "</span>" : "") + "</span>";
           }).join("") +
-(item.ticketTag? '<span class="tag ticket' + (item.ticketOff? " off": "") + '">' + esc(item.ticketTag) + "</span>": "") +
-          (free && item.ticketTag !== "免費"? '<span class="tag free">免費</span>': "") +
-          venues.map(function(v){ return '<span class="tag venue">' + (v==="indoor"?"室內":"戶外") + "</span>"; }).join("") +
-          fam.map(function(f){ return '<span class="tag family">' + ({family:"親子",stroller:"推車友善",pet:"寵物友善"})[f] + "</span>"; }).join("") +
-          (ages.length ? '<span class="tag age" aria-label="適合年齡：' + ages.map(function(g){ return AGE_LABELS[g]; }).join("、") + '">' + ages.map(function(g){ return AGE_LABELS[g]; }).join("・") + "</span>" : "") +
-          (cityKey !== currentCity ? '<span class="tag city">' + esc(cityName) + "</span>" : "") + "</div>" +
-          (reasons && reasons.length ? '<div class="reasons" aria-label="精選理由">' + reasons.map(function(r){ return '<span class="tag reason">' + esc(r) + "</span>"; }).join("") + "</div>" : "") +
+          "</div>" + metaHtml +
+          // 精選理由只留脈絡型（週末新登場／室內避雨／戶外放電），免費／親子已在短字列顯示，不重複。
+          (function () {
+            var shown = (reasons || []).filter(function (r) { return r !== "免費" && r !== "親子"; });
+            return shown.length ? '<div class="reasons" aria-label="精選理由">' + shown.map(function (r) { return '<span class="tag reason">' + esc(r) + "</span>"; }).join("") + "</div>" : "";
+          })() +
           "<h3>" + esc(item.title) + "</h3>" +
           (item.summary ? '<p class="summary">' + esc(item.summary) + "</p>" : "") +
           "<dl>" + rows + "</dl>" +
           '<div class="actions"><a class="source" href="' + esc(item.url) + '" target="_blank" rel="noreferrer" aria-label="查看' +
           esc(item.title) + '的來源">看詳情 · ' + esc(item.source) + ' ↗</a>' +
           '<a class="source" href="' + mapsUrl(item, cityName) + '" target="_blank" rel="noreferrer">地圖 ↗</a>' +
-          '<a class="source" href="' + gcalUrl(item) + '" target="_blank" rel="noreferrer">加入 Google 日曆 ↗</a></div>' +
+          '<a class="source" href="' + gcalUrl(item) + '" target="_blank" rel="noreferrer">加入 Google 日曆 ↗</a>' +
+          (typeof item._idx === "number"
+            ? '<button type="button" class="copy-share" data-copy-share="' + item._idx + '" aria-label="複製' + esc(item.title) + '的分享文字">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.8 15.2 6.8M8.4 13.2l6.8 4"/></svg>' +
+              "<span>複製分享文字</span></button>"
+            : "") +
+          "</div>" +
           "</div></article>";
       }
 
@@ -15971,7 +16138,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
       var CITIES = {
         "tainan": {
           "name": "台南",
-          "lede": "台南近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "台南近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16002,7 +16169,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "chiayi": {
           "name": "嘉義",
-          "lede": "嘉義市＋嘉義縣近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "嘉義市＋嘉義縣近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16033,7 +16200,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "kaohsiung": {
           "name": "高雄",
-          "lede": "高雄近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "高雄近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16064,7 +16231,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "hsinchu": {
           "name": "新竹",
-          "lede": "新竹市＋新竹縣近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "新竹市＋新竹縣近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16095,7 +16262,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "taoyuan": {
           "name": "桃園",
-          "lede": "桃園近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "桃園近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16126,7 +16293,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "taipei": {
           "name": "台北",
-          "lede": "台北近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "台北近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16157,7 +16324,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "newtaipei": {
           "name": "新北",
-          "lede": "新北近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "新北近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16188,7 +16355,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "taichung": {
           "name": "台中",
-          "lede": "台中近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "台中近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16219,7 +16386,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "keelung": {
           "name": "基隆",
-          "lede": "基隆近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "基隆近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16250,7 +16417,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "miaoli": {
           "name": "苗栗",
-          "lede": "苗栗近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "苗栗近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16281,7 +16448,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "changhua": {
           "name": "彰化",
-          "lede": "彰化近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "彰化近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16308,7 +16475,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "nantou": {
           "name": "南投",
-          "lede": "南投近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "南投近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16339,7 +16506,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "yunlin": {
           "name": "雲林",
-          "lede": "雲林近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "雲林近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16370,7 +16537,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "pingtung": {
           "name": "屏東",
-          "lede": "屏東近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "屏東近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16401,7 +16568,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "yilan": {
           "name": "宜蘭",
-          "lede": "宜蘭近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "宜蘭近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16432,7 +16599,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "hualien": {
           "name": "花蓮",
-          "lede": "花蓮近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "花蓮近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16459,7 +16626,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "taitung": {
           "name": "台東",
-          "lede": "台東近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "台東近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16486,7 +16653,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "penghu": {
           "name": "澎湖",
-          "lede": "澎湖近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "澎湖近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16513,7 +16680,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "kinmen": {
           "name": "金門",
-          "lede": "金門近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "金門近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16540,7 +16707,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         },
         "lienchiang": {
           "name": "連江",
-          "lede": "連江（馬祖）近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選。資料日期：2026-12-17。",
+          "lede": "連江（馬祖）近期的<strong>活動</strong>、<strong>新開店</strong>和<strong>新聞</strong>整理成一頁，傳給朋友一起挑。還在展期／營業中的標「進行中」，還沒開始的標「即將到來」；新開店只留一個月內開幕與即將開幕的。先選食／衣／住／行／育／樂大分類，再用小分類（快閃、百貨特賣、電影、廟會、演唱會等）細篩，一筆可同時有多個標籤（例如食＋樂）。本日摘要含一週天氣預報，週末降雨高時可一鍵只看室內；另有本週末精選置頂與孩子年齡（0–2／3–6／6歲+，可多選）篩選，也可用「一鍵找活動」快速套用常見組合、複製單筆分享文字貼到 LINE，縣市列右上角可開夜間模式與調整字體大小。資料日期：2026-12-17。",
           "today": [
             {
               "chip": "天氣",
@@ -16602,6 +16769,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
       var KIND_ORDER = { event: 0, shop: 1, news: 2 };
       var kindFilter = "all", catFilter = "all", subFilter = "all", currentCity = "tainan", ALL = [];
       var timeFilter = "all", freeFilter = false, venueFilter = "", familyFilters = {}, ageFilters = [];
+      var concertOnly = false;
       var keyword = "";
       // 記住上次看的檢視模式，重開不用重新切；存不到就用清單。
       var displayMode = "list";
@@ -16617,6 +16785,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
       function activeFilterLabels() {
         var labels = [];
         if (kindFilter !== "all") labels.push(KIND_LABELS[kindFilter]);
+        if (concertOnly) labels.push("演唱會");
         if (catFilter !== "all") labels.push(catFilter + "類");
         if (subFilter !== "all") labels.push(subFilter);
         if (keyword.trim()) labels.push("「" + keyword.trim() + "」");
@@ -16655,7 +16824,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         if (kwInput) kwInput.value = "";
         var kwClear = document.getElementById("keyword-clear");
         if (kwClear) kwClear.hidden = true;
-        timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = [];
+        timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = []; concertOnly = false;
         document.querySelectorAll("[data-filter]").forEach(function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-filter") === "all" ? "true" : "false");
         });
@@ -16689,13 +16858,13 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
           sec.style.display = inList && sec.querySelector(".card:not([hidden])") ? "" : "none";
         });
         // 新聞目前 0 筆：全部／新聞且未選分類時顯示空狀態說明，不用轉載新聞充數。
-        var newsEmpty = inList && (kindFilter === "all" || kindFilter === "news") && catFilter === "all" && subFilter === "all" && timeFilter === "all" && !freeFilter && !venueFilter && !keyword.trim() && ageFilters.length === 0 && !Object.keys(familyFilters).some(function(f){return familyFilters[f];}) &&
+        var newsEmpty = inList && (kindFilter === "all" || kindFilter === "news") && !concertOnly && catFilter === "all" && subFilter === "all" && timeFilter === "all" && !freeFilter && !venueFilter && !keyword.trim() && ageFilters.length === 0 && !Object.keys(familyFilters).some(function(f){return familyFilters[f];}) &&
                         !ALL.some(function (i) { return i.kind === "news"; });
         document.getElementById("news-empty").style.display = newsEmpty ? "" : "none";
         var emptyBox = document.getElementById("empty");
         emptyBox.style.display = visible.length || newsEmpty ? "none" : "block";
         if (!visible.length && !newsEmpty) {
-          var facetsActive = timeFilter !== "all" || freeFilter || venueFilter || ageFilters.length > 0 ||
+          var facetsActive = timeFilter !== "all" || freeFilter || venueFilter || concertOnly || ageFilters.length > 0 ||
             Object.keys(familyFilters).some(function (f) { return familyFilters[f]; });
           var cityName = CITIES[currentCity].name;
           document.getElementById("empty-text").textContent = !ALL.length
@@ -16718,11 +16887,12 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
         // 本週末精選只在未套用任何篩選時置頂，篩選後看完整清單。
         var picksBox = document.getElementById("weekend-picks");
         if (picksBox && picksBox.getAttribute("data-has-picks") === "1") {
-          picksBox.hidden = !(kindFilter === "all" && catFilter === "all" && subFilter === "all" && !keyword.trim() &&
+          picksBox.hidden = !(kindFilter === "all" && !concertOnly && catFilter === "all" && subFilter === "all" && !keyword.trim() &&
             timeFilter === "all" && !freeFilter && !venueFilter && ageFilters.length === 0 &&
             !Object.keys(familyFilters).some(function(f){ return familyFilters[f]; }));
         }
         updateCounts();
+        renderPresets();
         // 地圖／行事曆與清單共用同一組篩選結果，切換不重設條件。
         document.getElementById("map-view").hidden = !(displayMode === "map" && visible.length > 0);
         document.getElementById("calendar-view").hidden = !(displayMode === "calendar" && visible.length > 0);
@@ -16734,6 +16904,7 @@ if (item.ticket) rows += '<div><dt>售票</dt><dd class="ticket-line">' + esc(it
       function matchesExcept(item, except) {
         if (except !== "keyword" && !keywordMatches(item)) return false;
         if (except !== "kind" && kindFilter !== "all" && item.kind !== kindFilter) return false;
+        if (except !== "concert" && concertOnly && !item.concert) return false;
         if (except !== "cat" && catFilter !== "all" && item.cats.indexOf(catFilter) === -1) return false;
         if (except !== "sub" && except !== "cat" && subFilter !== "all" && subNames(item).indexOf(subFilter) === -1) return false;
         if (except !== "time" && timeFilter !== "all" && !inRange(item, timeFilter)) return false;
@@ -17008,7 +17179,7 @@ document.querySelectorAll("[data-count-cat]").forEach(function (el) {
         if (kwInput0) kwInput0.value = "";
         var kwClear0 = document.getElementById("keyword-clear");
         if (kwClear0) kwClear0.hidden = true;
-        timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = [];
+        timeFilter = "all"; freeFilter = false; venueFilter = ""; familyFilters = {}; ageFilters = []; concertOnly = false;
         document.querySelectorAll("[data-age-filter]").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
         document.querySelectorAll("[data-time-filter]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-time-filter")==="all"?"true":"false"); });
         document.querySelector("[data-free-filter]").setAttribute("aria-pressed","false");
@@ -17628,6 +17799,222 @@ renderSubRow();
         if (document.scrollingElement) document.scrollingElement.scrollTo({ top: 0, behavior: behavior });
         var root = document.querySelector(".hatch-space-root");
         if (root) root.scrollTo({ top: 0, behavior: behavior });
+      });
+
+
+      // ===== 第三波（2026-12-18 同步自玩樂空間）：一鍵找活動、複製分享文字、夜間模式、字體大小 =====
+      // 一鍵組合篩選：常見情境一顆按鈕一次套用整組條件，計數依目前縣市實際項目算；
+      // 再點一次同一組就清除全部。套用後仍可用下方篩選面板微調，條件顯示在黏性摘要列。
+      var FILTER_PRESETS = [
+        { id: "weekend-family-free", label: "本週末親子免費", kind: "all", cat: "all", sub: "all", time: "weekend", free: true, venue: "", family: true, ages: [], concert: false },
+        { id: "weekend-indoor", label: "週末室內避雨", kind: "all", cat: "all", sub: "all", time: "weekend", free: false, venue: "indoor", family: false, ages: [], concert: false },
+        { id: "today-free", label: "今天免費去處", kind: "all", cat: "all", sub: "all", time: "today", free: true, venue: "", family: false, ages: [], concert: false },
+        { id: "baby", label: "0–2歲親子", kind: "all", cat: "all", sub: "all", time: "all", free: false, venue: "", family: true, ages: ["0-2"], concert: false },
+        { id: "free-exhibition", label: "免費展覽", kind: "all", cat: "育", sub: "展覽", time: "all", free: true, venue: "", family: false, ages: [], concert: false },
+        { id: "new-food", label: "新開店吃什麼", kind: "shop", cat: "食", sub: "all", time: "all", free: false, venue: "", family: false, ages: [], concert: false },
+        { id: "concert", label: "演唱會搶票", kind: "all", cat: "all", sub: "all", time: "all", free: false, venue: "", family: false, ages: [], concert: true }
+      ];
+      function presetMatches(item, preset) {
+        if (preset.concert && !item.concert) return false;
+        if (preset.kind !== "all" && item.kind !== preset.kind) return false;
+        if (preset.cat !== "all" && item.cats.indexOf(preset.cat) === -1) return false;
+        if (preset.sub !== "all" && subNames(item).indexOf(preset.sub) === -1) return false;
+        if (preset.time !== "all" && !inRange(item, preset.time)) return false;
+        if (preset.free && !isFree(item)) return false;
+        if (preset.venue && venueList(item).indexOf(preset.venue) === -1) return false;
+        if (preset.family && familyFlags(item).indexOf("family") === -1) return false;
+        if (preset.ages.length && !preset.ages.every(function (g) { return agesOf(item).indexOf(g) !== -1; })) return false;
+        return true;
+      }
+      function activePresetId() {
+        var found = FILTER_PRESETS.filter(function (preset) {
+          return kindFilter === preset.kind && catFilter === preset.cat && subFilter === preset.sub &&
+            timeFilter === preset.time && freeFilter === preset.free && venueFilter === preset.venue &&
+            !!familyFilters.family === preset.family &&
+            !familyFilters.stroller && !familyFilters.pet &&
+            ageFilters.length === preset.ages.length &&
+            preset.ages.every(function (g) { return ageFilters.indexOf(g) !== -1; }) &&
+            concertOnly === preset.concert && !keyword.trim();
+        })[0];
+        return found ? found.id : null;
+      }
+      function renderPresets() {
+        var row = document.getElementById("preset-row");
+        if (!row) return;
+        var activeId = activePresetId();
+        FILTER_PRESETS.forEach(function (preset) {
+          var btn = row.querySelector('[data-preset="' + preset.id + '"]');
+          if (!btn) return;
+          var count = ALL.filter(function (item) { return presetMatches(item, preset); }).length;
+          var active = activeId === preset.id;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.setAttribute("aria-label", "一鍵篩選：" + preset.label + "，目前 " + count + " 筆" + (active ? "，再點一次清除" : ""));
+          btn.querySelector(".preset-count").textContent = count;
+        });
+      }
+      function syncFilterButtons() {
+        document.querySelectorAll("[data-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-filter") === kindFilter ? "true" : "false");
+        });
+        document.querySelectorAll("[data-cat-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-cat-filter") === catFilter ? "true" : "false");
+        });
+        document.querySelectorAll("[data-time-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-time-filter") === timeFilter ? "true" : "false");
+        });
+        document.querySelector("[data-free-filter]").setAttribute("aria-pressed", freeFilter ? "true" : "false");
+        document.querySelectorAll("[data-venue-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-venue-filter") === venueFilter ? "true" : "false");
+        });
+        document.querySelectorAll("[data-family-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", familyFilters[b.getAttribute("data-family-filter")] ? "true" : "false");
+        });
+        document.querySelectorAll("[data-age-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", ageFilters.indexOf(b.getAttribute("data-age-filter")) !== -1 ? "true" : "false");
+        });
+      }
+      function applyPreset(preset) {
+        if (activePresetId() === preset.id) { clearAllFilters(); return; }
+        kindFilter = preset.kind; catFilter = preset.cat; subFilter = preset.sub;
+        timeFilter = preset.time; freeFilter = preset.free; venueFilter = preset.venue;
+        familyFilters = preset.family ? { family: true } : {};
+        ageFilters = preset.ages.slice(); concertOnly = preset.concert;
+        keyword = "";
+        var kwInput = document.getElementById("keyword-search");
+        if (kwInput) kwInput.value = "";
+        var kwClear = document.getElementById("keyword-clear");
+        if (kwClear) kwClear.hidden = true;
+        renderSubRow();
+        syncFilterButtons();
+        applyFilters();
+        scrollToFilters();
+      }
+      (function buildPresets() {
+        var row = document.getElementById("preset-row");
+        if (!row) return;
+        FILTER_PRESETS.forEach(function (preset) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("data-preset", preset.id);
+          btn.setAttribute("aria-pressed", "false");
+          btn.innerHTML = esc(preset.label) + '<span class="preset-count">0</span>';
+          btn.addEventListener("click", function () { applyPreset(preset); });
+          row.appendChild(btn);
+        });
+      })();
+
+      // 單筆活動分享文字：複製成一段可直接貼到 LINE／訊息的文字，含日期、地點、票價、
+      // 來源連結與地圖搜尋連結；不複製本頁網址，來源以官方公告連結為準。
+      function shareText(item) {
+        var cityName = CITIES[currentCity].name;
+        var dateLine = item.stubLabel
+          ? item.stubLabel + " 年預計開幕（月份未定）"
+          : (item.dateText || (function () {
+              var d = parseDate(item.start);
+              var base = (d.getMonth() + 1) + "/" + d.getDate() + "（週" + WEEKDAYS[d.getDay()] + "）";
+              if (item.end && item.end !== item.start) {
+                var e = parseDate(item.end);
+                base += " – " + (e.getMonth() + 1) + "/" + e.getDate() + "（週" + WEEKDAYS[e.getDay()] + "）";
+              }
+              return base;
+            })());
+        var lines = [
+          "【" + cityName + "】" + item.title,
+          "日期：" + dateLine + (item.time ? " " + item.time : "")
+        ];
+        if (item.location) lines.push("地點：" + item.location);
+        if (item.price) lines.push("票價：" + item.price);
+        else if (isFree(item)) lines.push("票價：免費");
+        if (item.concert && item.ticket) lines.push("售票狀態：" + item.ticket);
+        if (item.summary) lines.push(item.summary);
+        lines.push("詳情：" + item.url);
+        lines.push("地圖：" + mapsUrl(item, cityName));
+        lines.push("（分享自無聊剋星・全台玩樂情報站）");
+        return lines.join("\n");
+      }
+      function copyText(text) {
+        function fallback() {
+          try {
+            var area = document.createElement("textarea");
+            area.value = text;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            var ok = document.execCommand("copy");
+            area.remove();
+            return ok;
+          } catch (e) { return false; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+        }
+        return Promise.resolve(fallback());
+      }
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-copy-share]") : null;
+        if (!btn) return;
+        var item = ALL[Number(btn.getAttribute("data-copy-share"))];
+        if (!item) return;
+        copyText(shareText(item)).then(function (ok) {
+          var label = btn.querySelector("span");
+          btn.classList.toggle("done", ok);
+          btn.classList.toggle("failed", !ok);
+          if (label) label.textContent = ok ? "已複製，可貼到 LINE" : "複製失敗，再試一次";
+          var live = document.getElementById("copy-live");
+          if (live) live.textContent = ok ? item.title + "分享文字已複製" : "複製失敗";
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove("done", "failed");
+            if (label) label.textContent = "複製分享文字";
+          }, 2500);
+        });
+      });
+
+      // 顯示設定：夜間模式（未設定過就跟隨系統深色，head 預載已套用）與字體大小，記在本機。
+      (function initDisplayControls() {
+        var root = document.documentElement;
+        var nightBtn = document.getElementById("night-toggle");
+        function syncNight() {
+          var on = root.getAttribute("data-night") === "1";
+          nightBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          nightBtn.setAttribute("aria-label", on ? "關閉夜間模式" : "開啟夜間模式");
+        }
+        nightBtn.addEventListener("click", function () {
+          var on = root.getAttribute("data-night") !== "1";
+          if (on) root.setAttribute("data-night", "1"); else root.removeAttribute("data-night");
+          try { localStorage.setItem("dadupapa-night-v1", on ? "1" : "0"); } catch (e) { /* 存不了不影響使用 */ }
+          syncNight();
+        });
+        syncNight();
+        var fontBtns = document.querySelectorAll("[data-font-scale]");
+        function syncFont() {
+          var current = root.getAttribute("data-font") || "standard";
+          fontBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-font-scale") === current ? "true" : "false");
+          });
+        }
+        fontBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var value = btn.getAttribute("data-font-scale");
+            if (value === "standard") root.removeAttribute("data-font");
+            else root.setAttribute("data-font", value);
+            try { localStorage.setItem("dadupapa-font-v1", value); } catch (e) { /* 存不了不影響使用 */ }
+            syncFont();
+          });
+        });
+        syncFont();
+      })();
+
+      // 鍵盤快速搜尋：按「/」聚焦搜尋框（輸入中不攔截）。
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+        e.preventDefault();
+        setFiltersOpen(true);
+        document.getElementById("keyword-search").focus();
       });
 
       setFiltersOpen(filtersOpen);
