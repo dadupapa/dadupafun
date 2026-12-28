@@ -221,6 +221,8 @@ footer p.copy{margin:1rem auto 0;max-width:42rem;font-size:.8125rem;line-height:
 .credit p.credit-kicker{margin:0;font-size:.875rem;font-weight:700;color:var(--brick)}
 .credit h2{font-size:1.625rem;margin:.25rem 0 0}
 .credit p.credit-lead{margin:.375rem 0 0;font-size:.9375rem;color:var(--dim)}
+.credit h3{font-size:1.25rem;margin:1.75rem 0 0}
+.credit h3:first-of-type{margin-top:1.25rem}
 .credit-table-wrap{margin-top:1rem;background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:.25rem 1.25rem}
 table.credit-table{width:100%;border-collapse:collapse}
 .credit-table th{text-align:left;font-size:.8125rem;font-weight:700;color:var(--mist);padding:.875rem .75rem .625rem 0;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -683,10 +685,11 @@ return new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",d
 }
 function creditHtml(){
 return '<section class="credit" aria-label="信用卡情報">'
-+'<p class="credit-kicker">2027/1/1 起 · 國內一般消費</p>'
++'<p class="credit-kicker">2027/1/1 起 · 國內／國外一般消費</p>'
 +'<h2>無腦刷卡排行</h2>'
-+'<p class="credit-lead">不用記通路、不用每月登錄，設定一次就能刷的卡，依回饋高低排。</p>'
-+'<div class="credit-table-wrap"><table class="credit-table">'
++'<p class="credit-lead">不用記通路、不用每月登錄，設定一次就能刷的卡，國內、國外分開依回饋高低排。</p>'
++'<h3>國內消費</h3>'
++'<div class="credit-table-wrap"><table class="credit-table" aria-label="國內無腦刷卡排行">'
 +'<thead><tr><th scope="col">卡名</th><th scope="col">回饋</th><th scope="col">限制</th><th scope="col">截止日</th></tr></thead><tbody>'
 +'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">1</span>永豐 DAWHO 大戶卡</td><td class="cc-reward">最高 5%（大戶 3.5%）</td><td class="cc-limit">大戶Plus 要月均財富 100 萬＋換匯／台股任務，每期刷 2.5 萬內；大戶要 30 萬或換匯任務，每期 1.6 萬內；都要 DAWHO 帳戶扣繳＋電子帳單</td><td class="cc-deadline">2027/6/30</td></tr>'
 +'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">2</span>聯邦 吉鶴卡</td><td class="cc-reward">2%</td><td class="cc-limit">聯邦帳戶自動扣繳＋登錄一次；每月永久額度＋30 萬內，保險無加碼，部分通路無回饋</td><td class="cc-deadline">2027/6/30</td></tr>'
@@ -696,6 +699,18 @@ return '<section class="credit" aria-label="信用卡情報">'
 +'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">6</span>玉山 Unicard</td><td class="cc-reward">1%</td><td class="cc-limit">帳單 e 化＋玉山帳戶自動扣繳，無上限；回饋是 e point</td><td class="cc-deadline">2027/6/30</td></tr>'
 +'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">7</span>星展 傳說對決聯名卡</td><td class="cc-reward">1%</td><td class="cc-limit">星展帳戶自動扣繳，沒設只有 0.2%；現金積點每 300 點折 300 元</td><td class="cc-deadline">2027/6/30</td></tr>'
 +'</tbody></table></div>'
++'<h3>國外消費</h3>'
++'<div class="credit-table-wrap"><table class="credit-table" aria-label="國外無腦刷卡排行">'
++'<thead><tr><th scope="col">卡名</th><th scope="col">回饋</th><th scope="col">限制</th><th scope="col">截止日</th></tr></thead><tbody>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">1</span>永豐 DAWHO 大戶 Plus</td><td class="cc-reward">最高 6%</td><td class="cc-limit">基本 2%＋任務加碼 4%，加碼每期上限 NT$1,000（約刷 2.5 萬）；大戶 Plus＋指定任務＋DAWHO 帳戶扣繳</td><td class="cc-deadline">2027/6/30</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">2</span>永豐 DAWHO 大戶</td><td class="cc-reward">最高 4.5%</td><td class="cc-limit">基本 2%＋任務加碼 2.5%，加碼每期上限 NT$400（約刷 1.6 萬）；大戶＋指定任務</td><td class="cc-deadline">2027/6/30</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">3</span>台新 Richart「玩旅刷」</td><td class="cc-reward">3.3%</td><td class="cc-limit">台新帳戶自動扣繳達 LEVEL 2，App 切換玩旅刷方案；每期永久額度＋30 萬內</td><td class="cc-deadline">2027/12/31</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">4</span>國泰 CUBE「趣旅行」</td><td class="cc-reward">3%</td><td class="cc-limit">LEVEL 2，切趣旅行方案，海外實體消費為主；回饋是小樹點</td><td class="cc-deadline">2027/6/30</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">5</span>聯邦 LINE Bank 聯名卡</td><td class="cc-reward">2.5%</td><td class="cc-limit">LINE Bank 存戶，無上限</td><td class="cc-deadline">2027/7/31</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">6</span>臺灣企銀 永續生活一卡通</td><td class="cc-reward">最高 2.5%</td><td class="cc-limit">Hokii 會員＋本行帳戶扣繳＋當期一般消費滿 NT$6,000</td><td class="cc-deadline">2027/12/31</td></tr>'
++'<tr><td class="cc-name"><span class="cc-rank" aria-hidden="true">7</span>滙豐 現金回饋御璽卡</td><td class="cc-reward">2.22%</td><td class="cc-limit">無上限；不含歐盟、英國實體消費</td><td class="cc-deadline">2027/3/31</td></tr>'
++'</tbody></table></div>'
++'<p class="credit-note">國外回饋未扣約 1.5% 國外交易手續費，實際淨回饋請自行扣除手續費後比較。</p>'
 +'<p class="credit-note">整理於 2026/12/28。回饋、限制與截止日以各銀行官方公告為準，申辦或刷卡前請再確認最新權益。</p>'
 +'<p class="credit-src">參考來源：<a href="https://bankinginsighttw.com/scenes/general-spending/" target="_blank" rel="noreferrer">銀行觀察室・無腦刷卡比較</a>、<a href="https://pokem.tw/cashback-cards-intro/" target="_blank" rel="noreferrer">寶可孟・2027 信用卡現金回饋排行</a></p>'
 +'</section>';
