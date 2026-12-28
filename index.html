@@ -29,33 +29,37 @@
 <style>
 :root{
 color-scheme:light;
---bg:#f7f1e5; --paper:#ffffff; --paper-soft:#fdf8ee; --ink:#21312b; --dim:#52645a; --mist:#75857b;
---border:#e4dcc9; --green:#175c43; --green-soft:#dcefe2; --green-ink:#124734; --brick:#b5503c;
---chip:#f1ead9; --shadow:0 1px 2px rgba(33,49,43,.05),0 6px 18px rgba(33,49,43,.05);
+/* 配色對齊空間版(2026-12-28):暖米白紙紋底、深綠標題、陶土重點,
+分類霧色淡彩——食陶土、衣霧紫、住霧藍、行青綠、育鼠尾草、樂芥末;
+選中狀態深綠實心(--today-bg)+米白字,日期磚紅(--brick)。 */
+--bg:#faf3e7; --paper:#fffcf5; --paper-soft:#faf3e7; --ink:#33473c; --dim:#5d6f60; --mist:#61755f;
+--border:#e3d7c3; --green:#46604c; --green-soft:#e6e9df; --green-ink:#33503f; --brick:#b85c40;
+--mango:#c08a2d; --today-bg:#3e5c46; --today-text:#fdf8ec; --on-accent:#ffffff;
+--chip:rgba(94,122,95,.10); --shadow:0 1px 2px rgba(51,71,60,.05),0 6px 18px rgba(51,71,60,.05);
 --radius:12px;
---cat-食-bg:#fde8d7; --cat-食-ink:#8a4b16; --cat-食-bar:#e8a15c;
---cat-衣-bg:#fbe3e8; --cat-衣-ink:#8c3a52; --cat-衣-bar:#d98aa5;
---cat-住-bg:#e3e7fb; --cat-住-ink:#3f4a8a; --cat-住-bar:#93a0d8;
---cat-行-bg:#dff0f2; --cat-行-ink:#25606b; --cat-行-bar:#6fb3bd;
---cat-育-bg:#e6f0d8; --cat-育-ink:#4a6b23; --cat-育-bar:#9cbf6e;
---cat-樂-bg:#f3e8fb; --cat-樂-ink:#633a86; --cat-樂-bar:#b18fd6;
+--cat-food:#b85c40; --cat-cloth:#8a7ca8; --cat-stay:#6f93ad;
+--cat-move:#4f8a7d; --cat-learn:#74906c; --cat-play:#c08a2d;
+--cat-食-bg:color-mix(in srgb,var(--cat-food) 24%,var(--paper)); --cat-食-ink:color-mix(in srgb,var(--cat-food) 52%,var(--ink)); --cat-食-bar:var(--cat-food);
+--cat-衣-bg:color-mix(in srgb,var(--cat-cloth) 24%,var(--paper)); --cat-衣-ink:color-mix(in srgb,var(--cat-cloth) 52%,var(--ink)); --cat-衣-bar:var(--cat-cloth);
+--cat-住-bg:color-mix(in srgb,var(--cat-stay) 24%,var(--paper)); --cat-住-ink:color-mix(in srgb,var(--cat-stay) 52%,var(--ink)); --cat-住-bar:var(--cat-stay);
+--cat-行-bg:color-mix(in srgb,var(--cat-move) 24%,var(--paper)); --cat-行-ink:color-mix(in srgb,var(--cat-move) 52%,var(--ink)); --cat-行-bar:var(--cat-move);
+--cat-育-bg:color-mix(in srgb,var(--cat-learn) 24%,var(--paper)); --cat-育-ink:color-mix(in srgb,var(--cat-learn) 52%,var(--ink)); --cat-育-bar:var(--cat-learn);
+--cat-樂-bg:color-mix(in srgb,var(--cat-play) 24%,var(--paper)); --cat-樂-ink:color-mix(in srgb,var(--cat-play) 52%,var(--ink)); --cat-樂-bar:var(--cat-play);
 }
 [data-night="1"]{
 color-scheme:dark;
---bg:#0e2d24; --paper:#17362b; --paper-soft:#1b4033; --ink:#f4efe0; --dim:#c3d2c6; --mist:#a9bfae;
---border:#2f5a49; --green:#8fd0ae; --green-soft:#1f4d3a; --green-ink:#dff3e6; --brick:#f0a08e;
---chip:rgba(244,239,224,.13); --shadow:none;
---cat-食-bg:#4a3220; --cat-食-ink:#f6cfa4;
---cat-衣-bg:#4a2a36; --cat-衣-ink:#f4c3d2;
---cat-住-bg:#2c3358; --cat-住-ink:#c6cdf5;
---cat-行-bg:#1e3f46; --cat-行-ink:#b5e2e9;
---cat-育-bg:#33471f; --cat-育-ink:#d2e8b4;
---cat-樂-bg:#3d2a52; --cat-樂-ink:#decbf5;
+/* 夜間同空間版:深鼠尾草底、暖米白字、陶土點綴。 */
+--bg:#1e2b25; --paper:#2a3a32; --paper-soft:#24352c; --ink:#f3ecdd; --dim:#b7c2b2; --mist:#aebfa9;
+--border:#3d5045; --green:#a9c39a; --green-soft:#33473a; --green-ink:#f3ecdd; --brick:#e0a184;
+--mango:#e6c47c; --today-bg:#49624f; --today-text:#fdf8ec; --on-accent:#33241c;
+--chip:rgba(243,236,221,.10); --shadow:none;
+--cat-food:#e0a184; --cat-cloth:#b8aad0; --cat-stay:#9dbfd4;
+--cat-move:#8fc2b2; --cat-learn:#a9c39a; --cat-play:#e6c47c;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1.4px);background-size:26px 26px;color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--green)}
@@ -70,35 +74,38 @@ h2{font-size:1.375rem;font-weight:600;line-height:1.4;margin:0}
 .brand img{width:56px;height:56px;border-radius:var(--radius);image-rendering:pixelated;box-shadow:0 0 0 1px var(--border);background:var(--paper)}
 .brand p.sub{margin:.125rem 0 0;font-size:.875rem;color:var(--dim);font-weight:500}
 .display-ctl{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.ctl-btn{min-height:2.25rem;border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:.375rem 0.875rem;font-size:.875rem;font-weight:600;color:var(--dim)}
-.ctl-btn[aria-pressed="true"]{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
-.font-ctl{display:flex;background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:.125rem}
-.font-ctl button{border:0;background:transparent;border-radius:999px;min-height:2rem;padding:.25rem 0.75rem;font-size:.875rem;font-weight:600;color:var(--dim)}
-.font-ctl button[aria-pressed="true"]{background:var(--green-soft);color:var(--green-ink)}
+.ctl-btn{min-height:2.25rem;border:1px solid var(--border);background:var(--paper);border-radius:999px;padding:.375rem 0.875rem;font-size:.875rem;font-weight:600;color:var(--ink)}
+.ctl-btn[aria-pressed="true"]{background:var(--today-bg);color:var(--today-text);border-color:transparent}
+.font-ctl{display:flex;background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:.125rem}
+.font-ctl button{border:0;background:transparent;border-radius:999px;min-height:2rem;padding:.25rem 0.75rem;font-size:.875rem;font-weight:600;color:var(--mist)}
+.font-ctl button[aria-pressed="true"]{background:var(--today-bg);color:var(--today-text)}
 /* city */
 .city-block{margin-top:1.25rem}
 .city-head{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
 .city-head p.aux{margin:0}
 .city-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.625rem}
 @media(min-width:768px){.city-grid{grid-template-columns:repeat(8,1fr)}}
-.city-btn{display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;border:1px solid transparent;background:var(--chip);border-radius:var(--radius);padding:.5rem 0.25rem;font-size:1rem;font-weight:600;color:var(--dim)}
-.city-btn svg{width:20px;height:20px;flex-shrink:0}
-.city-btn[aria-pressed="true"]{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
-.city-more{border:1px dashed var(--mist);font-size:.875rem;white-space:nowrap}
-.city-more[aria-expanded="true"]{background:var(--green-soft);color:var(--green-ink)}
+/* 縣市按鈕比照空間版:每縣市代表色(--city,取自分類淡彩盤)染淡底+彩色美食 icon;選中深綠實心、icon 轉芥末黃。 */
+.city-btn{display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;border:1px solid var(--border);background:color-mix(in srgb,var(--city,var(--cat-learn)) 11%,var(--paper));border-radius:var(--radius);padding:.5rem 0.25rem;font-size:1rem;font-weight:600;color:var(--ink)}
+.city-btn svg{width:20px;height:20px;flex-shrink:0;color:var(--city,var(--cat-learn))}
+.city-btn[aria-pressed="true"]{background:var(--today-bg);color:var(--today-text);border-color:transparent}
+.city-btn[aria-pressed="true"] svg{color:var(--mango)}
+.city-more{border:1px dashed color-mix(in srgb,var(--mango) 55%,var(--border));background:color-mix(in srgb,var(--mango) 14%,var(--paper));font-size:.875rem;white-space:nowrap;color:var(--ink)}
+.city-more span{color:var(--brick)}
+.city-more.has-current{border-color:var(--today-bg);background:color-mix(in srgb,var(--cat-learn) 18%,var(--paper))}
 /* hero search */
 .hero{margin-top:1.75rem;background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .hero h2{font-size:1.375rem}
 .hero p.lead{margin:.25rem 0 0;font-size:.875rem;color:var(--dim)}
+.hero p.lead .date-accent{color:var(--brick);font-weight:600}
 .search-row{display:flex;gap:.5rem;margin-top:1rem}
 .search-box{position:relative;flex:1;min-width:0}
 .search-box input{width:100%;min-height:3rem;border:1px solid var(--border);background:var(--paper-soft);border-radius:999px;padding:.625rem 2.75rem 0.625rem 1.125rem;font-size:1rem}
 .search-box input::placeholder{color:var(--mist)}
 .search-clear{position:absolute;right:.375rem;top:50%;transform:translateY(-50%);width:2rem;height:2rem;border:0;border-radius:999px;background:var(--chip);font-weight:700;color:var(--dim)}
 .quick-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
-.quick-chip{min-height:2.5rem;border:1px solid var(--border);background:var(--paper-soft);border-radius:999px;padding:.4375rem 1rem;font-size:.9375rem;font-weight:600;color:var(--dim)}
-.quick-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-[data-night="1"] button.quick-chip[aria-pressed="true"]{color:#0e2d24}
+.quick-chip{min-height:2.5rem;border:1px solid var(--border);background:var(--paper-soft);border-radius:999px;padding:.4375rem 1rem;font-size:.9375rem;font-weight:600;color:var(--ink)}
+.quick-chip[aria-pressed="true"]{background:var(--today-bg);border-color:transparent;color:var(--today-text)}
 .quick-chip span.n{font-size:.8125rem;opacity:.75;margin-left:.25rem}
 /* notice */
 .notice{margin-top:1rem;border:1px solid var(--brick);background:var(--paper);border-radius:var(--radius);padding:.75rem 1rem;font-size:.875rem}
@@ -126,7 +133,7 @@ section.block{margin-top:40px}
 .week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.875rem}
 @media(min-width:768px){.week-grid{grid-template-columns:repeat(7,1fr)}}
 .week-day{background:var(--paper-soft);border:1px solid var(--border);border-radius:var(--radius);padding:.625rem 0.25rem;text-align:center;font-size:.875rem}
-.week-day.today{border-color:var(--green);background:var(--green-soft)}
+.week-day.today{border-color:var(--today-bg);background:color-mix(in srgb,var(--cat-learn) 18%,var(--paper))}
 .week-day div.dow{font-weight:700}
 .week-day div.date{font-size:.8125rem;color:var(--dim)}
 .week-day div.wx{font-size:.8125rem;color:var(--dim)}
@@ -147,7 +154,7 @@ section.block{margin-top:40px}
 .feature-art div.art-date div.small{font-size:.8125rem;font-weight:600;opacity:.85}
 .tag-row{display:flex;flex-wrap:wrap;gap:.375rem;align-items:center}
 .tag{display:inline-flex;align-items:center;gap:.25rem;border-radius:6px;padding:.125rem 0.5rem;font-size:.8125rem;font-weight:600;line-height:1.5;background:var(--chip);color:var(--dim)}
-.tag.status-on{background:var(--green-soft);color:var(--green-ink)}
+.tag.status-on{background:color-mix(in srgb,var(--cat-learn) 22%,var(--paper));color:var(--green-ink)}
 .tag.status-up{background:var(--cat-住-bg);color:var(--cat-住-ink)}
 .tag.status-end{background:var(--chip);color:var(--mist)}
 .tag.status-cancel{background:var(--cat-衣-bg);color:var(--cat-衣-ink)}
@@ -159,14 +166,14 @@ section.block{margin-top:40px}
 .tag.cat-育{background:var(--cat-育-bg);color:var(--cat-育-ink)}
 .tag.cat-樂{background:var(--cat-樂-bg);color:var(--cat-樂-ink)}
 .card h3{font-size:1.125rem;font-weight:600;line-height:1.45;margin:.625rem 0 0}
-.card p.date-line{margin:.375rem 0 0;font-weight:600;font-size:.9375rem}
+.card p.date-line{margin:.375rem 0 0;font-weight:600;font-size:.9375rem;color:var(--brick)}
 .card p.loc-line{margin:.125rem 0 0;font-size:.875rem;color:var(--dim);display:flex;gap:.375rem;align-items:baseline}
 .card p.loc-line svg{width:14px;height:14px;flex-shrink:0;transform:translateY(2px)}
 .card p.meta-line{margin:.375rem 0 0;font-size:.875rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:.25rem 0.625rem}
 .card span.price{font-weight:700;color:var(--brick)}
 .card span.free{font-weight:700;color:var(--green)}
 .card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:1rem}
-.source-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;border:1px solid var(--green);background:var(--green-soft);color:var(--green-ink);border-radius:999px;padding:.5rem 0.75rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.source-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;border:1px solid color-mix(in srgb,var(--cat-learn) 45%,var(--border));background:color-mix(in srgb,var(--cat-learn) 16%,var(--paper));color:var(--green-ink);border-radius:999px;padding:.5rem 0.75rem;font-size:.875rem;font-weight:600;text-decoration:none}
 .source-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .detail-btn{flex-shrink:0;min-height:2.75rem;border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:.5rem 0.875rem;font-size:.875rem;font-weight:600;color:var(--dim)}
 .card-detail{margin-top:.875rem;border-top:1px dashed var(--border);padding-top:.75rem;font-size:.875rem}
@@ -189,10 +196,9 @@ section.block{margin-top:40px}
 @media(min-width:1024px){.adv-grid{grid-template-columns:repeat(4,1fr)}}
 .field label{display:block;font-size:.8125rem;font-weight:700;color:var(--mist);margin-bottom:.25rem}
 .field select{width:100%;min-height:2.75rem;border:1px solid var(--border);background:var(--paper-soft);border-radius:8px;padding:.5rem 0.625rem;font-size:.9375rem}
-.field select.active{border-color:var(--green);background:var(--green-soft);color:var(--green-ink);font-weight:600}
+.field select.active{border-color:var(--today-bg);background:color-mix(in srgb,var(--cat-learn) 18%,var(--paper));color:var(--ink);font-weight:600}
 .adv-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-.primary-btn{min-height:2.75rem;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:999px;padding:.5rem 1.25rem;font-weight:600}
-[data-night="1"] button.primary-btn{color:#0e2d24}
+.primary-btn{min-height:2.75rem;border:1px solid transparent;background:var(--brick);color:var(--on-accent);border-radius:999px;padding:.5rem 1.25rem;font-weight:600}
 /* list */
 .list-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
 .more-row{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
@@ -210,12 +216,12 @@ footer{margin-top:40px;border-top:1px solid var(--border);padding-top:1.5rem;tex
 footer img{width:56px;height:56px;border-radius:var(--radius);image-rendering:pixelated;box-shadow:0 0 0 1px var(--border)}
 footer p.name{margin:.5rem 0 0;font-size:1.125rem;font-weight:700}
 .footer-btns{display:flex;justify-content:center;gap:.625rem;flex-wrap:wrap;margin-top:1rem}
-.footer-btns a{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid var(--green);background:var(--green-soft);color:var(--green-ink);border-radius:999px;padding:.5rem 1.25rem;font-weight:600;text-decoration:none;font-size:.9375rem}
+.footer-btns a{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid color-mix(in srgb,var(--cat-learn) 45%,var(--border));background:color-mix(in srgb,var(--cat-learn) 16%,var(--paper));color:var(--green-ink);border-radius:999px;padding:.5rem 1.25rem;font-weight:600;text-decoration:none;font-size:.9375rem}
 footer p.copy{margin:1rem auto 0;max-width:42rem;font-size:.8125rem;line-height:1.8;color:var(--mist)}
 /* page tabs */
-.page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.25rem}
-.page-tab{min-height:2.75rem;border:1px solid transparent;background:var(--chip);border-radius:var(--radius);padding:.5rem .25rem;font-size:1rem;font-weight:600;color:var(--dim)}
-.page-tab[aria-pressed="true"]{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
+.page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;margin-top:1.25rem;background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:.25rem}
+.page-tab{min-height:2.75rem;border:0;background:transparent;border-radius:var(--radius);padding:.5rem .25rem;font-size:1rem;font-weight:600;color:var(--mist)}
+.page-tab[aria-pressed="true"]{background:var(--today-bg);color:var(--today-text)}
 /* credit card ranking */
 .credit{margin-top:1.75rem}
 .credit p.credit-kicker{margin:0;font-size:.875rem;font-weight:700;color:var(--brick)}
@@ -229,7 +235,7 @@ table.credit-table{width:100%;border-collapse:collapse}
 .credit-table td{padding:.875rem .75rem .875rem 0;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
 .credit-table tbody tr:last-child td{border-bottom:0}
 .credit-table td.cc-name{font-weight:600;width:15rem}
-.cc-rank{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:999px;background:var(--green-soft);color:var(--green-ink);font-size:.8125rem;font-weight:700;margin-right:.5rem;vertical-align:-.3125rem}
+.cc-rank{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:999px;background:color-mix(in srgb,var(--brick) 14%,var(--paper));color:var(--brick);font-size:.8125rem;font-weight:700;margin-right:.5rem;vertical-align:-.3125rem}
 .credit-table td.cc-reward{font-weight:700;color:var(--brick);white-space:nowrap}
 .credit-table td.cc-limit{font-size:.9375rem;color:var(--dim)}
 .credit-table td.cc-deadline{white-space:nowrap;font-weight:600}
@@ -265,26 +271,26 @@ var CITY_ICONS = {"taipei": "<path d=\"M14.5 2.5 19 8M17.5 2.8 20.5 7.5\"/><path
 var DATA = __STATIC_DATA__;
 var TODAY = DATA.exportToday || "2026-12-26";
 var CITIES = [
-{value:"taipei",label:"台北",sub:"臺北市",food:"牛肉麵",primary:true},
-{value:"newtaipei",label:"新北",sub:"新北市",food:"深坑臭豆腐",primary:true},
-{value:"taoyuan",label:"桃園",sub:"桃園市",food:"水蜜桃",primary:true},
-{value:"hsinchu",label:"新竹",sub:"新竹市＋新竹縣",food:"貢丸",primary:true},
-{value:"taichung",label:"台中",sub:"臺中市",food:"太陽餅",primary:true},
-{value:"tainan",label:"台南",sub:"臺南市",food:"牛肉湯",primary:true},
-{value:"kaohsiung",label:"高雄",sub:"高雄市",food:"木瓜牛奶",primary:true},
-{value:"keelung",label:"基隆",sub:"基隆市",food:"廟口泡泡冰"},
-{value:"miaoli",label:"苗栗",sub:"苗栗縣",food:"草莓"},
-{value:"changhua",label:"彰化",sub:"彰化縣",food:"肉圓"},
-{value:"chiayi",label:"嘉義",sub:"嘉義市＋嘉義縣",food:"雞肉飯"},
-{value:"nantou",label:"南投",sub:"南投縣",food:"茶葉蛋"},
-{value:"yunlin",label:"雲林",sub:"雲林縣",food:"西螺醬油"},
-{value:"pingtung",label:"屏東",sub:"屏東縣",food:"黑鮪魚"},
-{value:"yilan",label:"宜蘭",sub:"宜蘭縣",food:"三星蔥餅"},
-{value:"hualien",label:"花蓮",sub:"花蓮縣",food:"麻糬"},
-{value:"taitung",label:"台東",sub:"臺東縣",food:"釋迦"},
-{value:"penghu",label:"澎湖",sub:"澎湖縣",food:"仙人掌冰"},
-{value:"kinmen",label:"金門",sub:"金門縣",food:"貢糖"},
-{value:"lienchiang",label:"連江",sub:"連江縣（馬祖）",food:"老酒麵線"}
+{value:"taipei",label:"台北",sub:"臺北市",food:"牛肉麵",color:"food",primary:true},
+{value:"newtaipei",label:"新北",sub:"新北市",food:"深坑臭豆腐",color:"play",primary:true},
+{value:"taoyuan",label:"桃園",sub:"桃園市",food:"水蜜桃",color:"cloth",primary:true},
+{value:"hsinchu",label:"新竹",sub:"新竹市＋新竹縣",food:"貢丸",color:"move",primary:true},
+{value:"taichung",label:"台中",sub:"臺中市",food:"太陽餅",color:"play",primary:true},
+{value:"tainan",label:"台南",sub:"臺南市",food:"牛肉湯",color:"food",primary:true},
+{value:"kaohsiung",label:"高雄",sub:"高雄市",food:"木瓜牛奶",color:"stay",primary:true},
+{value:"keelung",label:"基隆",sub:"基隆市",food:"廟口泡泡冰",color:"stay"},
+{value:"miaoli",label:"苗栗",sub:"苗栗縣",food:"草莓",color:"food"},
+{value:"changhua",label:"彰化",sub:"彰化縣",food:"肉圓",color:"play"},
+{value:"chiayi",label:"嘉義",sub:"嘉義市＋嘉義縣",food:"雞肉飯",color:"learn"},
+{value:"nantou",label:"南投",sub:"南投縣",food:"茶葉蛋",color:"move"},
+{value:"yunlin",label:"雲林",sub:"雲林縣",food:"西螺醬油",color:"cloth"},
+{value:"pingtung",label:"屏東",sub:"屏東縣",food:"黑鮪魚",color:"stay"},
+{value:"yilan",label:"宜蘭",sub:"宜蘭縣",food:"三星蔥餅",color:"learn"},
+{value:"hualien",label:"花蓮",sub:"花蓮縣",food:"麻糬",color:"cloth"},
+{value:"taitung",label:"台東",sub:"臺東縣",food:"釋迦",color:"move"},
+{value:"penghu",label:"澎湖",sub:"澎湖縣",food:"仙人掌冰",color:"cloth"},
+{value:"kinmen",label:"金門",sub:"金門縣",food:"貢糖",color:"play"},
+{value:"lienchiang",label:"連江",sub:"連江縣（馬祖）",food:"老酒麵線",color:"stay"}
 ];
 var CATS = ["食","衣","住","行","育","樂"];
 var CAT_LABEL = {食:"餐廳咖啡茶飲",衣:"服飾百貨購物",住:"旅宿住宿",行:"交通通訊",育:"展覽講座文化",樂:"演出市集節慶"};
@@ -762,14 +768,14 @@ var primary=CITIES.filter(function(c){return c.primary;});
 var others=CITIES.filter(function(c){return!c.primary;});
 var currentOther=others.some(function(c){return c.value===state.city;});
 function cityBtn(c){
-return '<button type="button" class="city-btn" data-city="'+c.value+'" aria-pressed="'+(state.city===c.value)+'" aria-label="切換到'+c.label+'（'+c.sub+'，代表美食'+c.food+'）">'
+return '<button type="button" class="city-btn" data-city="'+c.value+'" style="--city:var(--cat-'+c.color+')" aria-pressed="'+(state.city===c.value)+'" aria-label="切換到'+c.label+'（'+c.sub+'，代表美食'+c.food+'）">'
 +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(CITY_ICONS[c.value]||"")+'</svg>'
 +'<span>'+c.label+'</span></button>';
 }
 html+='<nav class="city-block" aria-label="切換縣市"><div class="city-head"><h2>全台 22 縣市</h2>'
 +'<p class="aux">目前：'+esc(label)+' · 進行中 '+ongoingN+' · 即將到來 '+upcomingN+' · 演唱會 '+concertN+' · 新開店 '+shopN+'</p></div>'
 +'<div class="city-grid">'+primary.map(cityBtn).join("")
-+'<button type="button" class="city-btn city-more" data-city-more aria-expanded="'+state.cityOpen+'" aria-label="'+(state.cityOpen?"收合其他縣市":"展開其他縣市")+'">'
++'<button type="button" class="city-btn city-more'+((currentOther&&!state.cityOpen)?" has-current":"")+'" data-city-more aria-expanded="'+state.cityOpen+'" aria-label="'+(state.cityOpen?"收合其他縣市":"展開其他縣市")+'">'
 +(state.cityOpen?"收合":currentOther?"其他・"+esc(label):"其他縣市")+' <span aria-hidden="true">'+(state.cityOpen?"▲":"▼")+'</span></button></div>'
 +(state.cityOpen?'<div class="city-grid">'+others.map(cityBtn).join("")+'</div>':"")
 +'</nav>';
@@ -789,7 +795,7 @@ var n=cityData().items.filter(function(it){return matches(it)&&phase(it)!=="ende
 state.quick=saved;return n;
 }
 html+='<section class="hero" aria-label="搜尋與快速篩選"><h2>今天想去哪玩？</h2>'
-+'<p class="lead">'+fmtFull(TODAY)+' · '+esc(label)+' · 先選一個方向，或直接搜尋店名、地點、活動。</p>'
++'<p class="lead"><span class="date-accent">'+fmtFull(TODAY)+'</span> · '+esc(label)+' · 先選一個方向，或直接搜尋店名、地點、活動。</p>'
 +'<form class="search-row" data-search-form role="search"><div class="search-box">'
 +'<label class="sr-only" for="keyword">搜尋關鍵字</label>'
 +'<input id="keyword" type="search" enterkeyhint="search" placeholder="搜尋店名、地點、活動" value="'+esc(state.query)+'" />'
